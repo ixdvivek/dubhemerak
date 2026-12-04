@@ -6,15 +6,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dubhemerak.com"),
   title: {
-    default: "Dubhe Merak — Drinking water & wastewater treatment",
+    default: "Dubhe Merak — Domestic water & wastewater treatment",
     template: "%s — Dubhe Merak",
   },
   description:
-    "Chemical-free, electricity-free drinking water systems and fully automatic effluent treatment plants for hospitals, hotels and businesses. Since 1993.",
+    "Gravity-powered domestic water systems and fully automatic wastewater treatment plants for hospitals, hotels and businesses. Since 1993.",
   openGraph: {
-    title: "Dubhe Merak — Smarter than you think",
+    title: "Dubhe Merak — Domestic water & wastewater treatment",
     description:
-      "Chemical-free, electricity-free drinking water systems and fully automatic effluent treatment plants for hospitals, hotels and businesses.",
+      "Gravity-powered domestic water systems and fully automatic wastewater treatment plants for hospitals, hotels and businesses.",
     images: ["/images/hero.webp"],
     type: "website",
   },

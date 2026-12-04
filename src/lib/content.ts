@@ -3,37 +3,127 @@
  * move to a CMS don't touch layout code.
  */
 
+/**
+ * Company details. CIN, GSTIN, patent number, grievance officer and social
+ * profile links are PLACEHOLDERS until the client supplies the real values
+ * (see README "Content notes").
+ */
+export const company = {
+  legalName: "Dubhe Merak Private Limited",
+  shortName: "Dubhe Merak Pvt Ltd",
+  cin: "U41000KL2020PTC000000",
+  gstin: "32AAAAA0000A1Z5",
+  patent: { status: "Patent pending", application: "202641000000" },
+  // Road name to be confirmed against company records ("August Nursing Road" vs "August Nursing Home Road").
+  address: {
+    lines: ["282/20, August Nursing Home Road", "Metro Pillar No. 333, South Kalamassery", "Ernakulam, Keralam 682033, India"],
+    mapQuery: "282/20 August Nursing Home Road, South Kalamassery, Ernakulam, Kerala 682033",
+  },
+  grievance: { name: "Grievance Officer (name to be confirmed)", email: "grievance@dubhemerak.com" },
+  hours: "Monday to Saturday, 9:30 am – 6:00 pm IST",
+} as const;
+
 export const contact = {
   email: "info@dubhemerak.com",
-  phoneDisplay: "+91 9847 922 777",
+  phoneDisplay: "+91 98479 22777",
   phoneHref: "tel:+919847922777",
   whatsappHref: "https://wa.me/919847922777",
 } as const;
 
-export const navLinks = [
+/** Booking link for service visits — placeholder until the client sets up their Cal.com account. */
+export const calLink = "https://cal.com/dubhemerak/service-visit";
+
+export const socials = [
+  { label: "Facebook", href: "https://www.facebook.com/dubhemerak", icon: "facebook" },
+  { label: "X (Twitter)", href: "https://x.com/dubhemerak", icon: "x" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/dubhemerak", icon: "linkedin" },
+  { label: "YouTube", href: "https://www.youtube.com/@dubhemerak", icon: "youtube" },
+  { label: "Instagram", href: "https://www.instagram.com/dubhemerak", icon: "instagram" },
+] as const;
+
+export type NavChild = { label: string; href: string; description?: string };
+export type NavItem = {
+  label: string;
+  href: string;
+  /** Dropdown groups. A group without a label renders as a plain list. */
+  groups?: { label?: string; items: NavChild[] }[];
+  footer?: NavChild;
+};
+
+export const navLinks: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Technology", href: "/technology" },
-  { label: "Products", href: "/products" },
+  {
+    label: "Technology",
+    href: "/technology",
+    groups: [
+      {
+        items: [
+          { label: "Wastewater treatment", href: "/technology/wastewater-treatment", description: "Aerobic, anaerobic and physical treatment — automated." },
+          { label: "Domestic water treatment", href: "/technology/domestic-water-treatment", description: "Gravity-powered filtration. No electricity needed." },
+        ],
+      },
+    ],
+    footer: { label: "Technology overview", href: "/technology" },
+  },
+  {
+    label: "Products",
+    href: "/products",
+    groups: [
+      {
+        label: "Dubhe Merak · Wastewater",
+        items: [
+          { label: "Bayaweaver", href: "/products/bayaweaver", description: "Fully automatic AI water treatment." },
+          { label: "Tusker Gold", href: "/products/tusker-gold", description: "Compact MBR sewage treatment plant." },
+          { label: "Narwhal Steller", href: "/products/narwhal-steller", description: "High-performance effluent treatment." },
+        ],
+      },
+      {
+        label: "Dubhe Richus · Domestic water",
+        items: [
+          { label: "Medium", href: "/products/medium", description: "1,250 L/day · single-storey homes." },
+          { label: "Standard", href: "/products/standard", description: "2,500 L/day · double-storey homes." },
+          { label: "Commercial", href: "/products/commercial", description: "Customised for larger sites." },
+        ],
+      },
+    ],
+    footer: { label: "View all products", href: "/products" },
+  },
   { label: "Applications", href: "/applications" },
-  { label: "Case Studies", href: "/case-studies" },
+  {
+    label: "Media",
+    href: "/case-studies",
+    groups: [
+      {
+        items: [
+          { label: "Case studies", href: "/case-studies", description: "Real installs, real outcomes." },
+          { label: "News & events", href: "/news-events", description: "Launches, expos and company news." },
+          { label: "Blog", href: "/blog", description: "Guides on water and wastewater." },
+        ],
+      },
+    ],
+  },
   { label: "Contact", href: "/contact" },
-] as const;
+];
 
 export const hero = {
-  eyebrow: "Drinking Water & Wastewater Treatment",
+  eyebrow: "Domestic water & wastewater treatment",
   title: "Water treatment engineered for 2040, operating in 2026.",
-  cta: { label: "View Our Products", href: "#products" },
+  cta: { label: "View our products", href: "#products" },
   supporting:
-    "Chemical-free, electricity-free drinking water systems and fully automatic effluent treatment plants - engineered for hospitals, hotels and businesses that expect more.",
+    "Gravity-powered domestic water systems with no added chemicals, and fully automatic wastewater treatment plants — engineered for hospitals, hotels and businesses that expect more.",
 } as const;
 
-export const stats = [
-  { icon: "/images/icons/icon-years.svg", value: 33, prefix: "", suffix: "", from: 0, label: "Years of experience" },
-  { icon: "/images/icons/icon-patent.svg", text: "Patented", label: "Filtration technology" },
-  { icon: "/images/icons/icon-no-chemicals.svg", value: 0, suffix: "%", from: 100, label: "Chemicals used" },
-  { icon: "/images/icons/icon-no-electricity.svg", value: 0, suffix: "w", from: 100, label: "Electricity needed" },
-] as const;
+export type Stat =
+  | { icon: string; label: string; value: number; from: number; suffix: string }
+  | { icon: string; label: string; text: string; note?: string };
+
+export const stats: Stat[] = [
+  { icon: "/images/icons/icon-customers.svg", value: 34000, from: 0, suffix: "+", label: "Happy customers" },
+  { icon: "/images/icons/icon-patent.svg", text: "Patent", label: "Pending technology", note: `Appl. No. ${company.patent.application}` },
+  { icon: "/images/icons/icon-no-chemicals.svg", value: 0, from: 100, suffix: "%", label: "Added chemicals" },
+  { icon: "/images/icons/icon-no-electricity.svg", value: 0, from: 100, suffix: " W", label: "Electricity (Dubhe Richus)" },
+];
 
 export type Product = {
   slug: string;
@@ -67,18 +157,18 @@ const richusLogo = { src: "/images/logo-dubhe-richus.png", width: 291, height: 2
 export const productLines: ProductLine[] = [
   {
     id: "dubhe-merak",
-    eyebrow: "Dubhe Merak · Wastewater Treatment",
+    eyebrow: "Dubhe Merak · Wastewater treatment",
     title: ["Dubhe Merak.", "Wastewater, reimagined."],
     description:
-      "Fully automatic, AI-assisted sewage and effluent treatment plants — compact, quiet and built for commercial sites.",
+      "Fully automatic, AI-assisted sewage and effluent treatment plants — compact and built for commercial sites.",
     products: [
       {
         slug: "bayaweaver",
         name: "Bayaweaver",
         logo: { src: "/images/logo-bayaweaver.svg", width: 342, height: 44 },
         description:
-          "A heavy-duty, fully automatic AI water treatment machine. Chemical-free, maintenance-free and designed for zero liquid discharge.",
-        tags: ["Fully automatic AI system", "Chemical free", "ZLD"],
+          "A heavy-duty, fully automatic AI water treatment machine. No added treatment chemicals, low maintenance and designed for treated-water reuse.",
+        tags: ["Fully automatic AI system", "No added chemicals", "Low maintenance"],
         href: "/products/bayaweaver",
         image: { src: "/images/bayaweaver.webp", alt: "Bayaweaver treatment unit installed in a sunlit apartment interior", mobilePosition: "82% 50%" },
         gradient: shade,
@@ -89,9 +179,9 @@ export const productLines: ProductLine[] = [
         name: "Tusker Gold",
         logo: { src: "/images/logo-tusker-gold.svg", width: 290, height: 52 },
         description:
-          "A compact sewage treatment plant with quiet, odour-free operation, seamless mobility and advanced MBR technology.",
-        tags: ["Fully automatic AI system", "Seamless mobility", "Heavy-duty treatment"],
-        image: { src: "/images/tusker-gold-2026.webp", alt: "Tusker Gold 1724 membrane bio reactor unit standing in still water under a spotlight", mobilePosition: "66% 50%" },
+          "A compact sewage treatment plant with low-odour operation, skid-mounted for relocation, and advanced MBR technology.",
+        tags: ["Fully automatic AI system", "Skid-mounted", "Heavy-duty treatment"],
+        image: { src: "/images/tusker-gold-2026.webp", alt: "Tusker Gold 1724 membrane bioreactor unit standing in still water under a spotlight", mobilePosition: "66% 50%" },
         gradient: "linear-gradient(90deg, rgba(0,0,0,0.88) 3.19%, rgba(0,0,0,0) 65.84%)",
       },
       {
@@ -100,8 +190,8 @@ export const productLines: ProductLine[] = [
         name: "Narwhal Steller",
         logo: { src: "/images/logo-narwhal-steller.svg", width: 328, height: 52 },
         description:
-          "A high-performance effluent treatment plant. Unmatched in design, efficiency and size, powered by Membrane Bio Reactor technology.",
-        tags: ["Effluent treatment plant", "MBR technology", "Odour-free"],
+          "A high-performance effluent treatment plant — fast, reliable treatment through efficient aerobic bacteria and membrane bioreactor (MBR) technology.",
+        tags: ["Effluent treatment plant", "MBR technology", "Moving rails or wheels"],
         image: { src: "/images/narwhal-steller-bg.webp", alt: "", position: "50% 71%" },
         overlay: { src: "/images/narwhal-steller-product.webp", alt: "Narwhal Steller effluent treatment plant" },
         gradient: shade,
@@ -110,10 +200,10 @@ export const productLines: ProductLine[] = [
   },
   {
     id: "dubhe-richus",
-    eyebrow: "Dubhe Richus · Drinking Water",
-    title: ["Dubhe Richus.", "Drinking water, naturally."],
+    eyebrow: "Dubhe Richus · Domestic water",
+    title: ["Dubhe Richus.", "Domestic water, naturally."],
     description:
-      "Gravity-powered, chemical-free drinking water systems — trusted in homes, hotels and hospitals for over three decades.",
+      "Gravity-powered domestic water systems with no added chemicals — trusted in homes, hotels and hospitals for over three decades.",
     products: [
       {
         slug: "medium",
@@ -121,8 +211,8 @@ export const productLines: ProductLine[] = [
         name: "Medium",
         showName: true,
         logo: richusLogo,
-        description: "Twin-cylinder gravity filtration for single-storied homes. No electricity, no chemicals.",
-        tags: ["1250 Ltr/day", "up to 1500 sq.ft single storied house"],
+        description: "Twin-cylinder gravity filtration for single-storey homes. No electricity, no added chemicals.",
+        tags: ["1,250 L/day", "Up to 1,500 sq ft single-storey house"],
         image: { src: "/images/richus-medium.webp", alt: "Dubhe Richus Medium twin-cylinder filter in a black frame against a sunlit wall", mobilePosition: "88% 50%" },
         gradient: shade,
       },
@@ -132,8 +222,8 @@ export const productLines: ProductLine[] = [
         name: "Standard",
         showName: true,
         logo: richusLogo,
-        description: "Our most-installed model - steady flow across five taps for a full household.",
-        tags: ["2500 Ltr/day", "up to 3500 sq.ft double storied house"],
+        description: "Our most-installed model — 2,500 litres a day for a double-storey household.",
+        tags: ["2,500 L/day", "Up to 3,500 sq ft double-storey house"],
         image: { src: "/images/richus-standard.webp", alt: "Twin-cylinder Dubhe Richus Standard filter against a sunlit garden wall", mobilePosition: "88% 50%" },
         // Text sits left: the new photo places the unit on the right.
         gradient: shade,
@@ -145,8 +235,8 @@ export const productLines: ProductLine[] = [
         showName: true,
         logo: richusLogo,
         description: "Super Jet Technology sized to the property, built to collect treated water in bulk.",
-        tags: ["Customized design", "apartments, hotels, hospitals"],
-        image: { src: "/images/commercial-2026.webp", alt: "Four-cylinder Dubhe Richus Commercial system against a sunlit wall", mobilePosition: "85% 50%" },
+        tags: ["Customised design", "Apartments, hotels, hospitals"],
+        image: { src: "/images/commercial-2026.webp", alt: "Dubhe Richus Commercial multi-cylinder system against a sunlit wall", mobilePosition: "85% 50%" },
         gradient: shade,
       },
     ],
@@ -165,8 +255,8 @@ export const brands = [
 export const about = {
   eyebrow: "About us",
   title: "Three decades of making water simple.",
-  body: "Since 1993, we have built reliable, sustainable water treatment — from gravity-powered drinking water systems under Dubhe Richus to fully automatic effluent plants under Dubhe Merak. One company, two disciplines, one standard.",
-  cta: { label: "Know more about us", href: "/about" },
+  body: "Since 1993, we have built reliable water treatment. Dubhe Merak Pvt Ltd operates two divisions: Dubhe Richus (domestic water) and Dubhe Merak (wastewater). One company, two disciplines, one standard.",
+  cta: { label: "Learn more about us", href: "/about" },
   image: { src: "/images/pages/about-lead.webp", alt: "A water drop shaped around the number 30, resting on a calm mountain lake" },
 } as const;
 
@@ -176,7 +266,7 @@ export const caseStudies = [
     category: "Hospitals",
     href: "/case-studies",
     products: ["Tusker Gold"],
-    title: "Cutting effluent non - compliance to zero",
+    title: "Cutting effluent non-compliance to zero",
     icon: "/images/icons/icon-trending-down.svg",
     metric: "98%",
     metricLabel: ["Reduction in", "treatment failures"],
@@ -187,20 +277,20 @@ export const caseStudies = [
     category: "Hotels",
     href: "/case-studies/hotel-kochi",
     products: ["Tusker Gold", "Standard"],
-    title: "Odour-free sewage handling in a live property",
+    title: "Low-odour sewage handling in a live property",
     icon: "/images/icons/icon-calendar.svg",
     metric: "14",
     metricLabel: ["Days for install to", "full operation"],
     image: { src: "/images/case-2.webp", alt: "Stainless steel piping in a hotel plant room" },
   },
   {
-    kicker: "Small business · Kerala",
-    category: "Small business",
+    kicker: "Small business · Keralam",
+    category: "Small businesses",
     href: "/case-studies",
     products: ["Standard"],
-    title: "Switching to chemical - free drinking water",
+    title: "Switching to domestic water with no added chemicals",
     icon: "/images/icons/icon-rupee.svg",
-    metric: "00",
+    metric: "₹0",
     metricLabel: ["Ongoing chemical", "cost"],
     image: { src: "/images/case-3.webp", alt: "Young man drinking a glass of water in a kitchen" },
   },
@@ -236,12 +326,12 @@ export const testimonials = [
 export const industries = [
   {
     title: "Hospitals",
-    body: "Compliance-ready effluent treatment and consistent drinking water for wards, labs and kitchens.",
+    body: "Effluent treatment designed to help meet discharge norms, and consistent domestic water for wards, labs and kitchens.",
     image: { src: "/images/industry-hospitals.webp", alt: "Surgeon washing hands at a hospital scrub sink", position: "35% 70%" },
   },
   {
     title: "Hotels & resorts",
-    body: "Quiet, odour-free systems that install without disrupting the guest experience.",
+    body: "Low-odour systems that install without disrupting the guest experience.",
     image: { src: "/images/industry-hotels.webp", alt: "Indoor hotel pool with loungers", position: "26% 50%" },
   },
   {
@@ -251,7 +341,7 @@ export const industries = [
   },
   {
     title: "Flats & apartments",
-    body: "Shared drinking water and sewage treatment for residential communities of every size.",
+    body: "Shared domestic water and sewage treatment for residential communities of every size.",
     image: { src: "/images/industry-flats.webp", alt: "Open water treatment channel at a residential plant", position: "0% 100%" },
   },
   {
@@ -267,7 +357,6 @@ export const industries = [
 ] as const;
 
 export const footer = {
-  // Replaces the old "smarter than you think" line so the footer matches the new hero voice.
   headline: ["Engineered for tomorrow.", "Trusted since 1993."],
   body: "Private commercial enquiries — hospitals, hotels, small businesses — get a response within one business day.",
   groups: [
@@ -281,14 +370,26 @@ export const footer = {
       ],
     },
     {
-      title: "Resources",
+      title: "Media",
       links: [
         { label: "Case studies", href: "/case-studies" },
+        { label: "News & events", href: "/news-events" },
+        { label: "Blog", href: "/blog" },
         { label: "Testimonials", href: "/testimonials" },
+      ],
+    },
+    {
+      title: "Support",
+      links: [
+        { label: "FAQ", href: "/faq" },
+        { label: "Service request", href: "/contact#service" },
         { label: "Contact", href: "/contact" },
-        { label: "Downloads", href: "#" },
       ],
     },
   ],
-  legal: ["Privacy Policy", "Terms of Use"],
+  legal: [
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Terms of Use", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookie-policy" },
+  ],
 } as const;

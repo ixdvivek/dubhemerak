@@ -30,7 +30,7 @@ export function ContactCta() {
           <div className="absolute right-5 bottom-24 flex w-[min(264px,70%)] flex-col items-end gap-4 sm:right-[60px] sm:bottom-[108px] sm:gap-6">
             <span className="h-px w-full bg-white" />
             <p className="text-right font-display text-sm leading-5 font-light sm:text-base">
-              Chemical-free, electricity-free drinking water systems and fully automatic effluent treatment plants
+              Gravity-powered domestic water systems and fully automatic effluent treatment plants
             </p>
             <Button href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
               Get in touch
@@ -47,7 +47,7 @@ export function ContactCta() {
             data-reveal
             className="font-display text-[clamp(2rem,1.3rem+3.2vw,3.75rem)] leading-none font-light tracking-[-0.5px]"
           >
-            Tell us what you&apos;re solving for, with our expert consultants.
+            Tell us what you&apos;re solving for — our expert consultants will take it from there.
           </h2>
           <p data-reveal className="font-sans text-base leading-6 font-light md:text-lg">
             Private commercial enquiries — hospitals, hotels, small businesses — get a response within one business day.
@@ -64,6 +64,9 @@ export function ContactCta() {
               bareIcon={<Image src="/images/icons/icon-whatsapp.svg" alt="" width={24} height={24} />}
             >
               WhatsApp us
+            </Button>
+            <Button variant="outline-dark" href="/faq">
+              Read FAQs
             </Button>
           </div>
         </div>

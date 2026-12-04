@@ -78,26 +78,34 @@ All animation is in client components via `useGSAP` and runs only under `prefers
 
 | Route | Notes |
 |---|---|
-| `/about` | Story, stats, two divisions, leadership (portrait placeholders) |
-| `/technology` | Drinking water + wastewater splits with video placeholders, working cycle |
-| `/products` | Drinking water and wastewater cards, each linking to its product page |
-| `/products/[slug]` | Six product pages from one template (`components/product/ProductDetail.tsx`) fed by `lib/products.ts`: bayaweaver, tusker-gold, narwhal-steller, medium, standard, commercial. Add a product by adding an entry. |
+| `/about` | Story, stats, two divisions, leadership (named, portrait placeholders), full-width team photo placeholder |
+| `/technology` | Overview with two technology cards |
+| `/technology/wastewater-treatment`, `/technology/domestic-water-treatment` | One page per technology: banner, process cycle, explainer split, systems that use it |
+| `/products` | Family intro bands (logo, copy, photos) followed by the full-height product blocks — Dubhe Merak first, then Dubhe Richus |
+| `/products/[slug]` | Six product pages from one template (`components/product/ProductDetail.tsx`) fed by `lib/products.ts`. Brochure buttons download the family PDF from `public/brochures/`. |
 | `/applications` | Four application rows with jump links, then the industries grid |
-| `/case-studies` | Filterable grid (client-side), testimonials |
-| `/case-studies/hotel-kochi` | Case study template — problem, solution, installation, outcome, gallery, videos, products |
-| `/contact` | Enquiry form, contact card, Google Maps embed |
+| `/case-studies`, `/case-studies/hotel-kochi` | Filterable grid and the case study template |
+| `/news-events`, `/news-events/[slug]` | Filterable listing (featured + grid + Load more) and the article/event template, fed by `lib/media.ts` |
+| `/blog`, `/blog/[slug]` | Same listing and article template for blog posts |
+| `/testimonials` | All testimonial cards |
+| `/faq` | Grouped accordion from `lib/faq.ts` |
+| `/contact` | Enquiry form, contact card (address with PIN, socials, CIN/GSTIN), service request form + Cal.com booking, click-to-load map |
+| `/privacy`, `/terms`, `/cookie-policy` | Legal pages on one template (`components/inner/LegalPage.tsx`) — drafts for legal review |
+| 404 | Branded `app/not-found.tsx` |
 
-Every inner page ends with the compact **CTA banner** (`components/inner/CtaBanner.tsx`); the homepage keeps its larger contact section. The navbar highlights the current section and the page scrolls to the top on client-side navigation.
+The navbar has dropdowns for Technology, Products and Media. Every inner page ends with the compact **CTA banner** (WhatsApp, Get in touch, Read FAQs); the homepage keeps its larger contact section, also with an FAQ button. A small cookie toast (Accept / Reject / Customise / View details) stores the choice in `localStorage`; Google Maps only loads on click or with "embedded content" consent.
 
 ## Content notes
 
-- **Enquiry form:** there is no form backend yet — submitting validates the fields and opens the visitor's email app with the enquiry addressed to info@dubhemerak.com. Replace `onSubmit` in `EnquiryForm.tsx` with an API route (e.g. Resend) when ready.
-- **Placeholders** (dashed boxes / play buttons): leadership portraits, the Bayaweaver technical diagram, gallery photos, all videos and the Bayaweaver case study. Swap in real assets as the client supplies them.
-- "Downloads" and "Download brochure / spec sheet" open an email request for now — swap in PDF links when the client supplies them.
-- **Product specs follow the client brochures** (STP brochure + Dubhe Richus brochure), which override the earlier wireframes where they disagree: Tusker Gold is model 1724 at 602 × 289.5 × 210.8 cm / 50,000 lbs (the wireframe had Bayaweaver's figures); the 14 "merits" sit under Tusker Gold; Bayaweaver shows its own "Features to know more" (80.5 × 70.5 × 158 cm, 447.5 lbs). Drinking-water specs come from the Richus brochure table. Prices are not shown (removed in Figma).
+- **Forms (design build):** the enquiry and service-request forms validate (including the Terms/Privacy checkbox) and flip to a success card — nothing is sent yet. Wire `onSubmit` to the Laravel back end.
+- **Placeholder data to replace** (all in `lib/content.ts` unless noted): CIN, GSTIN, patent application number, grievance officer, social profile URLs, Cal.com booking link (`calLink`), the road name in the address, all News & events and Blog posts (`lib/media.ts`), FAQ answers (`lib/faq.ts`).
+- **Placeholders** (dashed boxes / play buttons): leadership portraits, team photo, Narwhal Steller diagram and all videos. Gallery tiles without a photo are hidden.
+- **Brochures:** product pages link to the existing family brochures (compressed copies in `public/brochures/`) until per-model PDFs are supplied.
+- **Claims and wording** follow the corrective action register (Nov 2026) and the 03 Dec meeting: "drinking water" → "domestic water"; no CE mark, "Made in India", "patent pending"; no "Soundless/EcoSilence", "eco friendly", "renewable" or "maintenance-free"; "no added chemicals" instead of "chemical-free" (ozone disclosed on Tusker Gold); units in L/day, kg, cm, m³/day; sentence-case buttons. Bayaweaver line-up capacities (7–50 kL/day) and the Commercial cylinder count still need technical confirmation.
+- **Product specs follow the client brochures** (STP brochure + Dubhe Richus brochure), which override the earlier wireframes where they disagree: Tusker Gold is model 1724 at 602 × 289.5 × 210.8 cm / ≈ 22,680 kg (the wireframe had Bayaweaver's figures); the 14 "merits" sit under Tusker Gold; Bayaweaver shows its own "Features at a glance" (80.5 × 70.5 × 158 cm, ≈ 203 kg). Domestic-water specs come from the Richus brochure table. Prices are not shown (removed in Figma).
 - **Product images** in `public/images/products/` are cropped from the brochure spreads and the two annotated diagram pages supplied by the client. Narwhal Steller's diagram is still a placeholder.
 - `sitemap.xml` and `robots.txt` are generated from the routes (set `NEXT_PUBLIC_SITE_URL` on Vercel).
-- Phone, WhatsApp (`wa.me/919847922777`) and email links are live.
+- Phone (+91 98479 22777), WhatsApp (`wa.me/919847922777`) and email links are live.
 - Copy written for this build (per review): testimonials subtitle, footer headline ("Engineered for tomorrow. Trusted since 1993.").
 - Hero uses a still image; to switch to video later, swap the `<Image>` in `components/sections/Hero.tsx` for a muted, looping `<video>` with the image as `poster`.
 - Product banner photos for Tusker Gold, Medium, Standard and Commercial were replaced with the client's new renders (1672×941). Standard now sits left-aligned like the others, since its photo places the unit on the right. The first case-study photo is still a low-res crop — worth requesting a higher-res original.

@@ -5,6 +5,8 @@ import Image from "next/image";
 import { stats } from "@/lib/content";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 
+const fmt = (n: number) => n.toLocaleString("en-US");
+
 export function Stats() {
   const root = useRef<HTMLElement>(null);
 
@@ -16,20 +18,20 @@ export function Stats() {
         gsap.from("[data-stat]", { y: 32, autoAlpha: 0, stagger: 0.1, duration: 1.2, scrollTrigger: trigger });
         gsap.from("[data-stat-icon]", { scale: 0.4, rotate: -20, autoAlpha: 0, stagger: 0.1, duration: 1.2, ease: "back.out(2)", scrollTrigger: trigger });
 
-        // Count numbers towards their final value (33 up, 0% / 0w down from 100).
+        // Count numbers towards their final value (34,000 up, 0% / 0 W down from 100).
         gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
           const to = Number(el.dataset.count);
           const from = Number(el.dataset.from ?? 0);
           const suffix = el.dataset.suffix ?? "";
           const state = { v: from };
-          el.textContent = `${from}${suffix}`;
+          el.textContent = `${fmt(from)}${suffix}`;
           gsap.to(state, {
             v: to,
             duration: 2.2,
             ease: "power3.out",
             scrollTrigger: trigger,
             onUpdate: () => {
-              el.textContent = `${Math.round(state.v)}${suffix}`;
+              el.textContent = `${fmt(Math.round(state.v))}${suffix}`;
             },
           });
         });
@@ -50,12 +52,13 @@ export function Stats() {
                   s.text
                 ) : (
                   <span data-count={s.value} data-from={s.from} data-suffix={s.suffix}>
-                    {s.value}
+                    {fmt(s.value)}
                     {s.suffix}
                   </span>
                 )}
               </p>
               <p className="font-sans text-base leading-6 font-light whitespace-normal sm:text-lg lg:whitespace-nowrap xl:text-xl">{s.label}</p>
+              {"note" in s && s.note && <p className="-mt-1 font-sans text-xs leading-4 text-black/50">{s.note}</p>}
             </div>
           </li>
         ))}

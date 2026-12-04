@@ -18,7 +18,7 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** "Real installs, Real outcomes." style header with an optional right-aligned CTA. */
+/** "Real installs, real outcomes." style header with an optional right-aligned CTA. */
 export function SectionHeading({
   eyebrow,
   title,

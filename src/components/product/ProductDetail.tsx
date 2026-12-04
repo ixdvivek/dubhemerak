@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { caseStudies, contact } from "@/lib/content";
+import { caseStudies } from "@/lib/content";
+import { domesticCycle } from "@/components/technology/shared";
 import { products, type ProductDetail as Product } from "@/lib/products";
 import { PageHero } from "@/components/inner/PageHero";
 import { CtaBanner } from "@/components/inner/CtaBanner";
@@ -24,18 +25,17 @@ import { Reveal } from "@/components/motion/Reveal";
 import { MediaFrame } from "@/components/motion/MediaFrame";
 import { CountUp } from "@/components/motion/CountUp";
 
-const cycle = [
-  { step: "01 · Working", value: "0w", title: "Powered by gravity", body: "No electricity needed" },
-  { step: "02 · Duty", value: "5–7", title: "Manual backwash", body: "Every 5–7 days" },
-  { step: "03 · Treatment", value: "0%", title: "No chemicals needed", body: "99% effective, based on groundwater conditions" },
-  { step: "04 · Life", value: "33 yrs", title: "Proven in the field", body: "Without filter media replacement" },
-];
+const brochures = {
+  drinking: "/brochures/dubhe-richus-brochure.pdf",
+  wastewater: "/brochures/dubhe-merak-wastewater-brochure.pdf",
+} as const;
 
-/** Shared template for every product page — wastewater plants and drinking water systems. */
+/** Shared template for every product page — wastewater plants and domestic water systems. */
 export function ProductDetail({ p }: { p: Product }) {
   const related = caseStudies.filter((cs) => (cs.products as readonly string[]).includes(p.name)).map(toCard);
   const siblings = products.filter((s) => s.family === p.family);
-  const brochureHref = `mailto:${contact.email}?subject=${encodeURIComponent(`${p.name} brochure request`)}`;
+  // Family brochure for now; swap for per-model PDFs when the client supplies them.
+  const brochureHref = brochures[p.family];
 
   return (
     <>
@@ -92,8 +92,8 @@ export function ProductDetail({ p }: { p: Product }) {
             <Button variant="dark" href="/contact">
               {p.family === "drinking" ? "Enquire now" : "Request a quote"}
             </Button>
-            <Button variant="outline" href={brochureHref}>
-              {p.family === "drinking" ? "Get the spec sheet" : "Download brochure"}
+            <Button variant="outline" href={brochureHref} download target="_blank">
+              Download brochure
             </Button>
           </div>
         </SplitText>
@@ -120,18 +120,18 @@ export function ProductDetail({ p }: { p: Product }) {
         </SplitText>
       </Split>
 
-      {/* Features to know more — annotated brochure diagram + specs */}
+      {/* Features at a glance — annotated brochure diagram + specs */}
       <section aria-labelledby="features-title" className="bg-white">
         <Reveal className={`container-x flex flex-col gap-12 ${sectionY}`}>
           <SectionHeading
             id="features-title"
             eyebrow={p.diagram ? "Technical diagram" : "Specifications"}
             title={p.diagram ? p.diagram.title : ["Specifications", "at a glance."]}
-            description={p.diagram?.description ?? "Figures from the Dubhe Richus product brochure."}
+            description={p.diagram?.description ?? "Figures from the Dubhe Richus product brochure. Performance depends on site and raw-water conditions."}
             width={760}
             action={
-              <Button variant="outline" href={brochureHref}>
-                {p.family === "drinking" ? "Request spec sheet" : "Request brochure"}
+              <Button variant="outline" href={brochureHref} download target="_blank">
+                Download brochure
               </Button>
             }
           />
@@ -159,7 +159,7 @@ export function ProductDetail({ p }: { p: Product }) {
                   </span>
                 </a>
               ) : (
-                <Placeholder label={p.diagram.placeholder ?? "Diagram to come"} className="aspect-[4/3] md:aspect-[1360/520]" />
+                <Placeholder label={p.diagram.placeholder ?? "Labelled diagram coming soon"} className="aspect-[4/3] md:aspect-[1360/520]" />
               )}
             </div>
           )}
@@ -168,7 +168,7 @@ export function ProductDetail({ p }: { p: Product }) {
             {p.diagram && (
               <div className="flex flex-col gap-5">
                 <h3 data-reveal className="font-display text-2xl leading-8">
-                  {!p.diagram.image ? "What the diagram will show" : p.diagram.numbered ? "What the numbers point to" : "Labelled on the diagram"}
+                  {!p.diagram.image ? "Key components" : p.diagram.numbered ? "What the numbers point to" : "Labelled on the diagram"}
                 </h3>
                 <ol data-reveal className={clsx("grid gap-x-8 gap-y-4 sm:grid-cols-2", !p.diagram.numbered && "list-none")}>
                   {p.diagram.legend.map((item, i) => (
@@ -201,7 +201,7 @@ export function ProductDetail({ p }: { p: Product }) {
                 ))}
               </dl>
               <p data-reveal className="flex items-center gap-2 font-sans text-xs leading-4 tracking-[1px] text-black/45 uppercase">
-                {p.family === "wastewater" ? "CE marked · Make in India · Patented technology" : "Patent-protected technology · Make in India"}
+                Made in India · Patent-pending technology
               </p>
             </div>
           </div>
@@ -221,7 +221,7 @@ export function ProductDetail({ p }: { p: Product }) {
               width={760}
             />
             <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {cycle.map((c) => (
+              {domesticCycle.map((c) => (
                 <li
                   key={c.step}
                   data-reveal
@@ -309,13 +309,15 @@ export function ProductDetail({ p }: { p: Product }) {
         </section>
       )}
 
-      {/* Gallery */}
-      <section aria-labelledby="gallery-title" className="bg-white">
-        <Reveal className={`container-x flex flex-col gap-10 ${p.lineup ? "pb-16 md:pb-24 lg:pb-[120px]" : sectionY}`}>
-          <SectionHeading id="gallery-title" eyebrow="Gallery" title={["See it", "up close."]} width={760} />
-          <Gallery items={p.gallery} />
-        </Reveal>
-      </section>
+      {/* Gallery — only photos that exist; the section hides until there are some. */}
+      {p.gallery.length > 0 && (
+        <section aria-labelledby="gallery-title" className="bg-white">
+          <Reveal className={`container-x flex flex-col gap-10 ${p.lineup ? "pb-16 md:pb-24 lg:pb-[120px]" : sectionY}`}>
+            <SectionHeading id="gallery-title" eyebrow="Gallery" title={["See it", "up close."]} width={760} />
+            <Gallery items={p.gallery} />
+          </Reveal>
+        </section>
+      )}
 
       {/* Videos */}
       <section aria-labelledby="action-title" className="bg-[#080e16] text-white">
@@ -352,7 +354,7 @@ export function ProductDetail({ p }: { p: Product }) {
           <SectionHeading
             id="compare-title"
             eyebrow={p.family === "drinking" ? "The Dubhe Richus range" : "The Dubhe Merak range"}
-            title={["Compare", p.family === "drinking" ? "drinking water systems." : "wastewater plants."]}
+            title={["Compare", p.family === "drinking" ? "domestic water systems." : "wastewater plants."]}
             width={760}
             action={
               <Button variant="outline" href="/products">
@@ -375,7 +377,7 @@ export function ProductDetail({ p }: { p: Product }) {
                   >
                     <MediaFrame parallax={false} className="aspect-[432/380]">
                       <Image
-                        src={`/images/products/thumb-${s.slug}.webp`}
+                        src={s.slug === "standard" ? "/images/richus-standard.webp" : `/images/products/thumb-${s.slug}.webp`}
                         alt=""
                         fill
                         sizes="(min-width: 768px) 432px, 100vw"

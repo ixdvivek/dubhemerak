@@ -65,6 +65,9 @@ export function CtaBanner({
                   WhatsApp us
                 </Button>
                 <Button href={primary.href}>{primary.label}</Button>
+                <Button variant="outline-light" href="/faq">
+                  Read FAQs
+                </Button>
               </div>
               <p className="font-sans text-sm leading-5 text-white/55">
                 Call{" "}

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact, footer } from "@/lib/content";
+import { company, contact, footer } from "@/lib/content";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { CookieSettingsButton } from "@/components/layout/CookieConsent";
 import { Reveal } from "@/components/motion/Reveal";
 
 export function Footer() {
@@ -60,31 +62,41 @@ export function Footer() {
           </nav>
         </div>
 
-        <div data-reveal className="flex flex-col items-start text-[clamp(1.5rem,1rem+1.4vw,2rem)] sm:items-end">
-          <a href={`mailto:${contact.email}`} className="font-sans font-light transition-colors hover:text-brand">
-            {contact.email}
-          </a>
-          <a href={contact.phoneHref} className="font-sans font-medium text-brand transition-colors hover:text-white">
-            {contact.phoneDisplay}
-          </a>
+        <div data-reveal className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3">
+            <p className="font-sans text-sm font-bold tracking-[1px] text-brand uppercase">Follow us</p>
+            <SocialLinks />
+          </div>
+          <div className="flex flex-col items-start text-[clamp(1.5rem,1rem+1.4vw,2rem)] sm:items-end">
+            <a href={`mailto:${contact.email}`} className="font-sans font-light transition-colors hover:text-brand">
+              {contact.email}
+            </a>
+            <a href={contact.phoneHref} className="font-sans font-medium text-brand transition-colors hover:text-white">
+              {contact.phoneDisplay}
+            </a>
+          </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-divider pt-6 font-sans text-xs leading-4 text-muted sm:flex-row sm:justify-between">
-          <p>© 2026 Dubhe Merak Pvt Ltd</p>
-          <ul className="flex flex-wrap gap-6">
-            {footer.legal.map((l) => (
-              <li key={l}>
-                <a href="#" className="transition-colors hover:text-white">
-                  {l}
-                </a>
+        <div className="flex flex-col gap-4 border-t border-divider pt-6 font-sans text-xs leading-5 text-muted">
+          <p className="max-w-[960px]">
+            {company.legalName} · CIN {company.cin} · GSTIN {company.gstin} · Registered office: {company.address.lines.join(", ")}
+          </p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:justify-between">
+            <p>© 2026 {company.shortName}</p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {footer.legal.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="transition-colors hover:text-white">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <CookieSettingsButton className="transition-colors hover:text-white" />
               </li>
-            ))}
-            <li>
-              <a href="#" className="transition-colors hover:text-white">
-                Built by Phitany
-              </a>
-            </li>
-          </ul>
+              <li>Built by Phitany</li>
+            </ul>
+          </div>
         </div>
       </Reveal>
     </footer>
