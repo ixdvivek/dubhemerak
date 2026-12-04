@@ -29,7 +29,7 @@ export default function CaseStudiesPage() {
       <section aria-label="All case studies" className="bg-white">
         <Reveal className="container-x flex flex-col gap-8 pt-16 pb-16 md:pt-20 md:pb-24 lg:pb-[120px]">
           <div data-reveal>
-            <CaseStudyGrid items={items} filters={["Hospitals", "Hotels", "Small business", "Institutions"]} />
+            <CaseStudyGrid items={items} filters={["Hospitals", "Hotels", "Small businesses", "Institutions"]} />
           </div>
           <div
             data-reveal

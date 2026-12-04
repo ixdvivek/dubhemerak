@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { contact } from "@/lib/content";
+import { LegalPage, type LegalSection } from "@/components/inner/LegalPage";
+import { CookieSettingsButton } from "@/components/layout/CookieConsent";
+
+export const metadata: Metadata = {
+  title: "Cookie Policy",
+  description: "Which cookies the Dubhe Merak website uses, why, and how to change your choice.",
+};
+
+const rows = [
+  ["dm-cookie-consent", "This site", "Essential", "Remembers your cookie choice", "Until you clear it"],
+  ["Google Maps cookies", "Google", "Embedded content", "Loads the office map on the Contact page", "Set by Google"],
+  ["YouTube cookies", "Google", "Embedded content", "Plays product videos", "Set by Google"],
+  ["Analytics", "To be confirmed", "Analytics", "Counts visits anonymously (only if analytics is added)", "—"],
+] as const;
+
+const sections: LegalSection[] = [
+  {
+    id: "what",
+    title: "What cookies are",
+    body: <p>Cookies are small files a website stores in your browser. Some are needed for the site to work; others are optional and only set with your consent.</p>,
+  },
+  {
+    id: "which",
+    title: "Cookies we use",
+    body: (
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[620px] border-collapse text-left text-sm leading-5">
+          <thead>
+            <tr className="border-b border-black/15 font-sans text-xs tracking-[1px] text-black/55 uppercase">
+              {["Cookie", "Provider", "Type", "Purpose", "Duration"].map((h) => (
+                <th key={h} scope="col" className="py-3 pr-4 font-semibold">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r[0]} className="border-b border-black/8">
+                {r.map((c, i) => (
+                  <td key={i} className="py-3 pr-4 align-top">
+                    {c}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ),
+  },
+  {
+    id: "choice",
+    title: "Your choice",
+    body: (
+      <>
+        <p>When you first visit, a small notice lets you accept, reject or customise optional cookies. Essential cookies are always on.</p>
+        <p>
+          You can change your choice at any time: <CookieSettingsButton className="font-medium text-ink underline underline-offset-2" />.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "more",
+    title: "More information",
+    body: (
+      <p>
+        See our <Link href="/privacy">Privacy Policy</Link> or write to <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+      </p>
+    ),
+  },
+];
+
+export default function CookiePolicyPage() {
+  return <LegalPage title="Cookie Policy" intro="Which cookies we use and how to change your choice." updated="4 December 2026" sections={sections} />;
+}

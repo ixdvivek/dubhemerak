@@ -9,11 +9,11 @@ export function CaseStudies() {
     <section aria-label="Case studies" className="bg-white">
       <Reveal className="container-x flex flex-col gap-12 py-16 md:py-20">
         <SectionHeading
-          title={["Real installs,", "Real outcomes."]}
+          title={["Real installs,", "real outcomes."]}
           description="Every case study is structured the same way — the problem, the solution we proposed, how it was installed, and what changed."
           action={
             <Button variant="outline" href="/case-studies">
-              View Case Studies
+              View case studies
             </Button>
           }
         />

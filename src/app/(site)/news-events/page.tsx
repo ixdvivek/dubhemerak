@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { news } from "@/lib/media";
+import { PageHero } from "@/components/inner/PageHero";
+import { CtaBanner } from "@/components/inner/CtaBanner";
+import { PostListing } from "@/components/media/PostListing";
+
+export const metadata: Metadata = {
+  title: "News & events",
+  description: "Launches, expos, installations and company news from Dubhe Merak and Dubhe Richus.",
+};
+
+export default function NewsPage() {
+  return (
+    <>
+      <PageHero
+        compact
+        image={{ src: "/images/pages/technology-banner.webp", alt: "", position: "60% 50%" }}
+        crumbs={[{ label: "Home", href: "/" }, { label: "Media" }, { label: "News & events" }]}
+        title="News & events."
+        description="Launches, expos, installs and company news from Dubhe Merak and Dubhe Richus."
+      />
+      <PostListing posts={news} base="/news-events" filters={["News", "Event", "Press"]} noun={["story", "stories"]} />
+      <CtaBanner />
+    </>
+  );
+}

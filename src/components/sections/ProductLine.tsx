@@ -107,7 +107,8 @@ function ProductBlock({ product, index, total }: { product: Product; index: numb
   );
 }
 
-export function ProductLine({ line }: { line: ProductLineData }) {
+/** `header={false}` drops the section heading, for pages that introduce the family themselves. */
+export function ProductLine({ line, header = true }: { line: ProductLineData; header?: boolean }) {
   const root = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -156,10 +157,12 @@ export function ProductLine({ line }: { line: ProductLineData }) {
   );
 
   return (
-    <section ref={root} id={line.id} aria-label={line.title[0]} className="bg-white">
-      <Reveal className="container-x pt-16 pb-10 md:pt-20 md:pb-12">
-        <SectionHeading eyebrow={line.eyebrow} title={line.title} description={line.description} />
-      </Reveal>
+    <section ref={root} id={header ? line.id : undefined} aria-label={line.title[0]} className="bg-white">
+      {header && (
+        <Reveal className="container-x pt-16 pb-10 md:pt-20 md:pb-12">
+          <SectionHeading eyebrow={line.eyebrow} title={line.title} description={line.description} />
+        </Reveal>
+      )}
       <div className="relative">
         {line.products.map((p, i) => (
           <ProductBlock key={p.slug} product={p} index={i} total={line.products.length} />

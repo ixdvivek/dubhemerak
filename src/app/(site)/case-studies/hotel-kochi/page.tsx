@@ -12,11 +12,11 @@ import { MediaFrame } from "@/components/motion/MediaFrame";
 export const metadata: Metadata = {
   title: "Hotel, Kochi — case study",
   description:
-    "How a Kochi hotel replaced a high-maintenance sewage setup with Tusker Gold and a Standard drinking-water unit — installed in 14 days with zero disruption.",
+    "How a Kochi hotel replaced a high-maintenance sewage setup with Tusker Gold and a Standard domestic-water unit — installed in 14 days with the property open.",
 };
 
 const facts = [
-  ["Client", "Hotel · Kochi, Kerala"],
+  ["Client", "Hotel · Kochi, Keralam"],
   ["Systems installed", "Tusker Gold + Standard"],
   ["Install time", "14 days"],
   ["Disruption", "Zero — fully operational"],
@@ -24,8 +24,8 @@ const facts = [
 
 const outcomes = [
   ["14 days", "Install to full operation"],
-  ["0", "Guest-reported odour complaints since"],
-  ["100%", "Compliance on inspection"],
+  ["0", "Guest odour complaints since installation"],
+  ["2", "Systems installed and commissioned"],
   ["24/7", "Automatic operation, minimal supervision"],
 ] as const;
 
@@ -33,14 +33,14 @@ const installed = [
   {
     eyebrow: "Wastewater",
     name: "Tusker Gold",
-    body: "Compact sewage treatment plant with quiet, odour-free operation and MBR technology.",
+    body: "Compact sewage treatment plant with low-odour operation and membrane bioreactor (MBR) technology.",
     href: "/products/tusker-gold",
     image: { src: "/images/tusker-gold-2026.webp", alt: "Tusker Gold sewage treatment plant" },
   },
   {
-    eyebrow: "Drinking water",
+    eyebrow: "Domestic water",
     name: "Standard",
-    body: "Our most-installed model — steady flow across five taps for a full household.",
+    body: "Our most-installed model — 2,500 litres a day for a double-storey household.",
     href: "/products/standard",
     image: { src: "/images/richus-standard.webp", alt: "Dubhe Richus Standard filter" },
   },
@@ -52,8 +52,8 @@ export default function HotelKochiCaseStudy() {
       <PageHero
         image={{ src: "/images/case-2.webp", alt: "", position: "50% 40%" }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }, { label: "Hotel, Kochi" }]}
-        title="Odour-free sewage handling in a live property"
-        description="A Kochi hotel replaced a high-maintenance sewage setup with Tusker Gold and a Standard drinking-water unit — installed in 14 days, without closing a single room."
+        title="Low-odour sewage handling in a live property"
+        description="A Kochi hotel replaced a high-maintenance sewage setup with Tusker Gold and a Standard domestic-water unit — installed in 14 days, without closing a single room."
       />
 
       <section aria-label="Project summary" className="bg-white">
@@ -93,7 +93,7 @@ export default function HotelKochiCaseStudy() {
           display
           eyebrow="02 · Proposed solution"
           title="A compact, automatic plant that fits the utility space."
-          body="Tusker Gold was proposed for its fully automatic AI system and compact, movable footprint — able to fit within the property's limited utility space without construction downtime, paired with a Standard drinking-water unit for guest floors."
+          body="Tusker Gold was proposed for its fully automatic AI system and compact, movable footprint — able to fit within the property's limited utility space without construction downtime, paired with a Standard domestic-water unit for guest floors."
         >
           <KeyPoint>Solution: Tusker Gold + Standard, chosen for compact footprint and automatic operation.</KeyPoint>
         </SplitText>

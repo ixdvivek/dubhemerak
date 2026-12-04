@@ -61,7 +61,8 @@ export function Button({ variant = "light", href, icon = icons.arrow, bareIcon, 
     </>
   );
 
-  if (href.startsWith("/")) {
+  // Internal pages use client-side navigation; files (e.g. brochure PDFs) stay plain links.
+  if (href.startsWith("/") && !/\.[a-z0-9]+$/i.test(href)) {
     return (
       <Link href={href} className={classes} {...rest}>
         {content}

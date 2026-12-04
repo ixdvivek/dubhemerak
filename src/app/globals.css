@@ -66,3 +66,47 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Cookie toast entrance. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+/* Form → success card flip. Both faces share one grid cell so the card keeps the taller face's height. */
+.flip-card {
+  display: grid;
+  perspective: 1600px;
+}
+.flip-card > .flip-inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.flip-card > .flip-inner > * {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+.flip-card > .flip-inner > .flip-back {
+  transform: rotateY(180deg);
+}
+.flip-card[data-flipped="true"] > .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-card[data-flipped="true"] > .flip-inner > .flip-front,
+.flip-card[data-flipped="false"] > .flip-inner > .flip-back {
+  visibility: hidden;
+  transition: visibility 0s 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-card > .flip-inner {
+    transition: none;
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 1;
+    }
+  }
+}

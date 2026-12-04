@@ -11,15 +11,15 @@ import { Reveal } from "@/components/motion/Reveal";
 export const metadata: Metadata = {
   title: "Applications",
   description:
-    "Water and wastewater treatment for hospitals, hotels, small companies and institutions — and the Dubhe systems typically installed for each.",
+    "Water and wastewater treatment for hospitals, hotels, small businesses and institutions — and the Dubhe systems typically installed for each.",
 };
 
 const applications = [
   {
     id: "hospitals",
     label: "Hospitals",
-    title: "Compliance-first effluent handling.",
-    body: "Consistent water quality and reliable effluent treatment that meets regulatory requirements without heavy operator involvement.",
+    title: "Effluent handling built around discharge norms.",
+    body: "Consistent water quality and reliable effluent treatment, designed to help meet discharge norms without heavy operator involvement.",
     systems: ["Narwhal Steller", "Tusker Gold", "Commercial"],
     cta: { label: "Read the hospital case study", href: "/case-studies" },
     image: { src: "/images/industry-hospitals.webp", alt: "Surgeon washing hands at a hospital scrub sink", position: "35% 60%" },
@@ -27,16 +27,16 @@ const applications = [
   {
     id: "hotels",
     label: "Hotels",
-    title: "Quiet, odour-free operation on live sites.",
-    body: "Compact, movable systems that install without disrupting the guest experience — and stay silent once running.",
+    title: "Low-odour operation on live sites.",
+    body: "Compact, relocatable systems that install without disrupting the guest experience.",
     systems: ["Tusker Gold", "Standard"],
     cta: { label: "Read the hotel case study", href: "/case-studies/hotel-kochi" },
     image: { src: "/images/industry-hotels.webp", alt: "Indoor hotel pool with loungers", position: "30% 50%" },
   },
   {
     id: "small-companies",
-    label: "Small companies",
-    title: "Chemical-free drinking water, low upkeep.",
+    label: "Small businesses",
+    title: "Domestic water with no added chemicals, low upkeep.",
     body: "Electricity-free filtration sized to the property — minimal running cost, minimal maintenance.",
     systems: ["Medium", "Standard"],
     cta: { label: "Read the small business case study", href: "/case-studies" },
