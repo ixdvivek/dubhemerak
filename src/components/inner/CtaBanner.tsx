@@ -42,8 +42,8 @@ export function CtaBanner({
           </Parallax>
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[#11161d]/60 via-[#11161d]/10 to-transparent" />
 
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <div className="flex max-w-[720px] flex-col gap-5">
+          <div className="flex flex-col gap-10 xl:flex-row xl:items-end xl:justify-between xl:gap-10">
+            <div className="flex max-w-[580px] flex-col gap-5">
               <p data-reveal className="font-sans text-base leading-6 font-semibold tracking-[1px] text-white/60">
                 {eyebrow}
               </p>
@@ -54,22 +54,22 @@ export function CtaBanner({
               >
                 {title}
               </h2>
-              <p data-reveal className="max-w-[640px] font-sans text-base leading-7 font-light sm:text-lg">
+              <p data-reveal className="font-sans text-base leading-7 font-light sm:text-lg">
                 {description}
               </p>
             </div>
 
-            <div data-reveal className="flex flex-col items-start gap-4 lg:items-end">
-              <div className="flex flex-wrap gap-3">
+            <div data-reveal className="flex flex-col items-start gap-4 xl:items-end">
+              <div className="flex flex-wrap gap-2 xl:flex-nowrap">
+                <Button variant="outline-light" href="/faq">
+                  FAQ
+                </Button>
                 <Button variant="outline-light" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
-                  WhatsApp us
+                  WhatsApp
                 </Button>
                 <Button href={primary.href}>{primary.label}</Button>
-                <Button variant="outline-light" href="/faq">
-                  Read FAQs
-                </Button>
               </div>
-              <p className="font-sans text-sm leading-5 text-white/55">
+              <p className="font-sans text-sm leading-5 text-white/85">
                 Call{" "}
                 <a href={contact.phoneHref} className="underline-offset-4 hover:text-white hover:underline">
                   {contact.phoneDisplay}
