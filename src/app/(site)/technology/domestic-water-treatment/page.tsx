@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/inner/PageHero";
 import { CtaBanner } from "@/components/inner/CtaBanner";
 import { CheckList, Split, SplitText, VideoPlaceholder, sectionY } from "@/components/inner/blocks";
-import { CycleBand, ProofStrip, domesticCycle } from "@/components/technology/shared";
+import { CycleBand, domesticCycle } from "@/components/technology/shared";
 import { ProductCards, domesticCards } from "@/components/product/ProductCards";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
@@ -49,7 +49,6 @@ export default function DomesticWaterTechPage() {
         </Reveal>
       </section>
 
-      <ProofStrip />
       <CtaBanner />
     </>
   );

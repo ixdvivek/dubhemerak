@@ -50,20 +50,28 @@ export type ProductDetail = {
   };
   specs: readonly (readonly [string, string])[];
   merits?: { title: [string, string]; items: readonly string[] };
-  lineup?: {
-    title: [string, string];
-    description: string;
-    models: readonly (readonly [string, string, string])[];
-  };
   /** Gravity-system working cycle (drinking water). */
   cycle?: boolean;
   gallery: readonly { caption: string; src?: string }[];
   videos: readonly { title: string; body: string; src: string }[];
-  maintenance: { body: string; cards: readonly (readonly [string, string])[] };
 };
 
 const merakDivision = "Dubhe Merak · Wastewater";
 const richusDivision = "Dubhe Richus · Domestic water";
+/** Overview eyebrow on the wastewater pages. */
+const merakOverviewEyebrow = "Dubhe Merak · Water treatment solutions";
+
+/** Tusker Gold key merits (from the Dubhe Merak STP brochure). */
+const tuskerMerits = [
+  "Anaerobic, aerobic and physical treatment",
+  "MBBR, MBR, FBBR and CPR technologies",
+  "Cost-effective, efficient technology",
+  "Relocatable, skid-mounted system",
+  "Space-efficient footprint",
+  "Simple operation and maintenance, with a long life",
+  "Built-in collection tank",
+  "Optimised power consumption",
+] as const;
 
 const richusFeatures = [
   ["Electricity-free", "Runs entirely on gravity"],
@@ -86,13 +94,6 @@ const richusHighlight = {
   chips: { label: "Helps reduce", items: ["Iron", "Colour", "Odour", "Turbidity", "Unpleasant taste"] },
 } as const;
 
-const richusMaintenance = {
-  body: "Dubhe Richus systems ask for very little: a manual backwash every 5–7 days. There's no electrician and no chemical supplier needed to keep them running.",
-  cards: [
-    ["Manual backwash", "Every 5–7 days, in a few minutes, using the valves on the unit."],
-    ["Reusable filter media", "The natural filter media is cleaned by the backwash and designed for a long service life."],
-  ],
-} as const;
 
 export const products: readonly ProductDetail[] = [
   {
@@ -114,7 +115,7 @@ export const products: readonly ProductDetail[] = [
       ["Movable system", "Occupies minimal space"],
     ],
     overview: {
-      eyebrow: "Overview",
+      eyebrow: merakOverviewEyebrow,
       title: "Heavy-duty performance, without a heavy footprint.",
       body: [
         "Bayaweaver is Dubhe Merak's fully automatic, AI-assisted water treatment system — built for sites that need heavy-duty performance without a heavy operational footprint. It uses no added treatment chemicals, is low-maintenance, and is designed for treated-water reuse.",
@@ -157,33 +158,28 @@ export const products: readonly ProductDetail[] = [
       ["Models", "0724 · 1524 · 2524 · 3524 · 5024"],
       ["Also", "Movable · compact footprint"],
     ],
-    lineup: {
-      title: ["Five models,", "one design."],
-      description: "Every model runs round the clock, 365 days a year. Pick by daily treatment volume.",
-      // Capacities read from the brochure's "07k × 24h × 365" labels — confirm units with the technical team.
-      models: [
-        ["0724", "N Line", "7 kL/day"],
-        ["1524", "N Line", "15 kL/day"],
-        ["2524", "N Line", "25 kL/day"],
-        ["3524", "N Line", "35 kL/day"],
-        ["5024", "N Line", "50 kL/day"],
+    merits: {
+      title: ["Why teams choose", "Bayaweaver."],
+      items: [
+        "Fully automatic AI system with waterproof controls",
+        "No added treatment chemicals",
+        "Designed for treated-water reuse on site",
+        "Plug-and-play electrical and pipe connectors",
+        "Customised to effluent quality and quantity",
+        "Five model sizes, from 0724 to 5024",
+        "Movable, compact footprint",
+        "Anti-rust, powder-coated metal body",
       ],
     },
     gallery: [
       { caption: "Front view", src: "/images/products/bayaweaver-studio.webp" },
+      { caption: "Against a sunlit wall", src: "/images/products/bayaweaver-warm.webp" },
       { caption: "Installed in an apartment interior", src: "/images/bayaweaver.webp" },
     ],
     videos: [
       { title: "Product overview", body: "How Bayaweaver's AI system manages treatment automatically.", src: "/images/products/bayaweaver-studio.webp" },
       { title: "Installation walkthrough", body: "Plug-and-play install, from connection to first cycle.", src: "/images/bayaweaver.webp" },
     ],
-    maintenance: {
-      body: "Bayaweaver is built to run with limited operator involvement. The compact, movable design keeps servicing straightforward when it's needed.",
-      cards: [
-        ["Semi-automatic", "Needs occasional supervision — suited to sites with on-hand facilities staff."],
-        ["Fully automatic", "The AI system manages each treatment cycle with minimal supervision."],
-      ],
-    },
   },
   {
     slug: "tusker-gold",
@@ -204,7 +200,7 @@ export const products: readonly ProductDetail[] = [
       ["Aerobic treatment", "Bacterial process"],
     ],
     overview: {
-      eyebrow: "Overview",
+      eyebrow: merakOverviewEyebrow,
       title: "The heart of water revival.",
       body: [
         "Tusker Gold packs heavy-duty sewage treatment into a compact, well-designed unit. It offers low-odour operation, skid- or container-mounted relocation by crane, and fully automatic or semi-automatic modes.",
@@ -252,24 +248,7 @@ export const products: readonly ProductDetail[] = [
       ["Operation", "Fully automatic or semi-automatic"],
       ["Mounting", "Skid- or container-mounted, relocatable by crane"],
     ],
-    merits: {
-      title: ["Why teams choose", "Tusker Gold."],
-      items: [
-        "Anaerobic, aerobic and physical treatment",
-        "MBBR, MBR, FBBR and CPR technologies",
-        "Cost-effective, efficient technology",
-        "Relocatable, skid-mounted system",
-        "Space-efficient footprint",
-        "Simple operation and maintenance, with a long life",
-        "Built-in collection tank",
-        "Optimised power consumption",
-        "Customised design for effluent quality and quantity",
-        "Fully automatic and semi-automatic models",
-        "Limited operator support for semi-automatic systems",
-        "Compact, well-designed unit that blends into the site",
-        "Designed to help meet discharge norms",
-      ],
-    },
+    merits: { title: ["Why teams choose", "Tusker Gold."], items: tuskerMerits },
     gallery: [
       { caption: "Tusker Gold 1724", src: "/images/tusker-gold-2026.webp" },
       { caption: "Front three-quarter view", src: "/images/products/tusker-gold-studio.webp" },
@@ -279,13 +258,6 @@ export const products: readonly ProductDetail[] = [
       { title: "Product overview", body: "A look at Tusker Gold's fully automatic AI system in operation.", src: "/images/products/tusker-gold-studio.webp" },
       { title: "Installation walkthrough", body: "From delivery to first automated cycle, on a live hotel site.", src: "/images/case-2.webp" },
     ],
-    maintenance: {
-      body: "Fully automatic models are designed to run with minimal operator input; semi-automatic models need only limited operator support. The control panel's manual switches make it easy to check status and step in when needed.",
-      cards: [
-        ["Semi-automatic", "Limited operator support — suited to sites with facilities staff on hand."],
-        ["Fully automatic", "The AI system manages each treatment cycle with minimal supervision."],
-      ],
-    },
   },
   {
     slug: "narwhal-steller",
@@ -306,7 +278,7 @@ export const products: readonly ProductDetail[] = [
       ["MBR technology", "Aerobic bacterial treatment"],
     ],
     overview: {
-      eyebrow: "Overview",
+      eyebrow: merakOverviewEyebrow,
       title: "Built for demanding effluent loads.",
       body: [
         "Narwhal Steller delivers fast, reliable treatment through efficient aerobic bacteria and advanced membrane bioreactor (MBR) technology.",
@@ -346,20 +318,28 @@ export const products: readonly ProductDetail[] = [
       ["Operation", "Automatic or semi-automatic"],
       ["Capacity", "Customised to the site"],
     ],
+    merits: {
+      title: ["Why teams choose", "Narwhal Steller."],
+      items: [
+        "Aerobic bacterial treatment with MBR technology",
+        "Ozonised membrane bioreactor system (EA-21G-03R)",
+        "Quick, reliable treatment outcomes",
+        "Powerful, cost-effective results",
+        "Moving rails or wheels for flexible placement",
+        "Automatic or semi-automatic operation",
+        "Low-odour, enclosed process",
+        "Capacity customised to the site",
+      ],
+    },
     gallery: [
-      { caption: "Narwhal Steller 2524", src: "/images/products/narwhal-steller-studio.webp" },
+      { caption: "Narwhal Steller 2524", src: "/images/products/narwhal-steller-cave.webp" },
+      { caption: "Studio view", src: "/images/products/narwhal-steller-studio.webp" },
+      { caption: "On open water", src: "/images/products/narwhal-steller-sky.webp" },
     ],
     videos: [
       { title: "Product overview", body: "How Narwhal Steller's MBR system delivers quick, reliable treatment outcomes.", src: "/images/products/narwhal-steller-studio.webp" },
       { title: "Installation walkthrough", body: "Positioning and commissioning a unit on-site.", src: "/images/narwhal-steller-bg.webp" },
     ],
-    maintenance: {
-      body: "Mobility is part of Narwhal Steller's maintenance story — moving the unit on rails or wheels makes routine servicing and inspection easier than a fixed installation.",
-      cards: [
-        ["Semi-automatic", "Occasional supervision, with limited operator support."],
-        ["Automatic", "Keeps operator involvement to a minimum day to day."],
-      ],
-    },
   },
   {
     slug: "medium",
@@ -400,7 +380,7 @@ export const products: readonly ProductDetail[] = [
     ],
     cycle: true,
     gallery: [
-      { caption: "Medium in its black frame", src: "/images/richus-medium.webp" },
+      { caption: "Medium in its black frame", src: "/images/products/richus-medium-wall.webp" },
       { caption: "Twin cylinders", src: "/images/products/richus-design.webp" },
       { caption: "Cylinder close-up", src: "/images/products/richus-closeup.webp" },
     ],
@@ -408,7 +388,6 @@ export const products: readonly ProductDetail[] = [
       { title: "Product overview", body: "How Medium filters water without electricity or added chemicals.", src: "/images/richus-medium.webp" },
       { title: "Backwash walkthrough", body: "How to perform the manual backwash — it takes a few minutes.", src: "/images/products/richus-closeup.webp" },
     ],
-    maintenance: richusMaintenance,
   },
   {
     slug: "standard",
@@ -449,7 +428,7 @@ export const products: readonly ProductDetail[] = [
     ],
     cycle: true,
     gallery: [
-      { caption: "Standard against a garden wall", src: "/images/richus-standard.webp" },
+      { caption: "Standard against a garden wall", src: "/images/products/richus-standard-studio.webp" },
       { caption: "Cylinder close-up", src: "/images/products/richus-closeup.webp" },
       { caption: "Twin cylinders", src: "/images/products/richus-design.webp" },
     ],
@@ -457,7 +436,6 @@ export const products: readonly ProductDetail[] = [
       { title: "Product overview", body: "How Standard keeps five taps flowing without electricity or added chemicals.", src: "/images/richus-standard.webp" },
       { title: "Backwash walkthrough", body: "How to perform the manual backwash — it takes a few minutes.", src: "/images/products/richus-closeup.webp" },
     ],
-    maintenance: richusMaintenance,
   },
   {
     slug: "commercial",
@@ -500,12 +478,12 @@ export const products: readonly ProductDetail[] = [
     gallery: [
       { caption: "Commercial system against a sunlit wall", src: "/images/commercial-2026.webp" },
       { caption: "Cylinder close-up", src: "/images/products/richus-closeup.webp" },
+      { caption: "Twin cylinders", src: "/images/products/richus-design.webp" },
     ],
     videos: [
       { title: "Product overview", body: "How Super Jet Technology scales gravity filtration for large properties.", src: "/images/commercial-2026.webp" },
       { title: "Backwash walkthrough", body: "Running the manual backwash on a multi-cylinder system.", src: "/images/products/richus-closeup.webp" },
     ],
-    maintenance: richusMaintenance,
   },
 ];
 
