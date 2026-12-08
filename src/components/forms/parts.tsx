@@ -19,10 +19,35 @@ export function Field({ label, id, children, className, optional }: { label: str
   );
 }
 
-export function Select({ id, name, placeholder, options, required = true }: { id: string; name: string; placeholder: string; options: readonly string[]; required?: boolean }) {
+export function Select({
+  id,
+  name,
+  placeholder,
+  options,
+  required = true,
+  value,
+  onChange,
+  className,
+}: {
+  id: string;
+  name: string;
+  placeholder: string;
+  options: readonly string[];
+  required?: boolean;
+  /** Controlled value (the pop-up presets it from the button that opened it). */
+  value?: string;
+  onChange?: (value: string) => void;
+  className?: string;
+}) {
   return (
-    <div className="relative">
-      <select id={id} name={name} required={required} defaultValue="" className={clsx(input, "h-14 appearance-none pr-12 invalid:text-black/40")}>
+    <div className={clsx("relative", className)}>
+      <select
+        id={id}
+        name={name}
+        required={required}
+        {...(onChange ? { value: value ?? "", onChange: (e) => onChange(e.target.value) } : { defaultValue: "" })}
+        className={clsx(input, "h-14 appearance-none pr-12 invalid:text-black/40")}
+      >
         <option value="" disabled>
           {placeholder}
         </option>
@@ -104,18 +129,74 @@ export function FlipCard({ flipped, front, back }: { flipped: boolean; front: Re
   );
 }
 
-/** The confirmation face: tick, heading, message and actions. */
-export function SuccessCard({ title, body, children }: { title: string; body: string; children?: ReactNode }) {
+/** Confirmation card shown after an enquiry is sent: badge, "Done", thanks and two actions. */
+export function SuccessCard({ titleId, children }: { titleId?: string; children?: ReactNode }) {
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-5 rounded-2xl bg-[#080e16] px-8 py-14 text-center text-white">
-      <span className="flex size-16 items-center justify-center rounded-full bg-brand">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden>
-          <path d="m5 12.5 4.5 4.5L19 7.5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </span>
-      <p className="font-display text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-tight font-normal">{title}</p>
-      <p className="max-w-[440px] font-sans text-base leading-6 font-light text-white/75">{body}</p>
-      {children && <div className="mt-2 flex flex-wrap justify-center gap-3">{children}</div>}
+    <div className="flex h-full flex-col items-center justify-center gap-6 rounded-3xl bg-white px-6 py-12 text-center sm:px-12 sm:py-16">
+      <svg aria-hidden width="120" height="120" viewBox="0 0 120 120" fill="none" className="success-badge size-24 sm:size-[120px]">
+        <path
+          d="M82.19 14.7c-2.2.11-4.37-.79-5.84-2.42C72.32 7.81 66.49 5 60 5s-12.32 2.81-16.35 7.27c-1.47 1.64-3.64 2.54-5.84 2.43-6-.31-12.11 1.83-16.7 6.41-4.59 4.59-6.73 10.7-6.41 16.7.11 2.2-.79 4.37-2.42 5.84C7.81 47.68 5 53.51 5 60s2.81 12.32 7.27 16.35c1.64 1.47 2.54 3.64 2.43 5.84-.31 6 1.83 12.11 6.41 16.7 4.59 4.59 10.7 6.72 16.7 6.41 2.2-.11 4.37.79 5.84 2.42C47.68 112.19 53.51 115 60 115s12.32-2.81 16.35-7.27c1.47-1.64 3.64-2.54 5.84-2.42 6 .31 12.11-1.83 16.7-6.41 4.59-4.59 6.73-10.7 6.41-16.7-.11-2.2.79-4.37 2.42-5.84C112.19 72.32 115 66.49 115 60s-2.81-12.32-7.27-16.35c-1.64-1.47-2.54-3.64-2.42-5.84.31-6-1.83-12.11-6.41-16.7-4.59-4.59-10.7-6.73-16.7-6.41Z"
+          fill="#0BE093"
+        />
+        <path
+          fillRule="evenodd"
+          clipRule="evenodd"
+          d="M76.75 47.73c1.48 1.11 1.67 3.08.43 4.4L59.49 70.89c-.65.69-1.59 1.09-2.6 1.11-1 .02-1.97-.35-2.65-1.01L43.93 60.99c-1.31-1.27-1.22-3.25.2-4.42 1.42-1.17 3.64-1.09 4.95.18l7.62 7.39 15.12-16.04c1.25-1.32 3.45-1.49 4.93-.37Z"
+          fill="#fff"
+        />
+      </svg>
+      <div className="flex flex-col items-center gap-3">
+        <p className="font-sans text-sm leading-6 font-semibold tracking-[1.5px] text-brand uppercase">Done</p>
+        <p id={titleId} className="font-display text-[clamp(2rem,1.6rem+1.2vw,2.5rem)] leading-tight font-normal">
+          Thank you!
+        </p>
+        <p className="max-w-[544px] font-sans text-base leading-6 text-black sm:text-lg">
+          We&apos;ve received your message. Our service team will reply within one business day.
+        </p>
+      </div>
+      {children && <div className="flex flex-wrap justify-center gap-4 sm:gap-6">{children}</div>}
     </div>
+  );
+}
+
+/**
+ * The fields shared by the contact-page form and the enquiry pop-up:
+ * name, location, email, phone, message and the consent checkbox.
+ * `before` renders between the contact details and the message (the contact page's enquiry type).
+ */
+export function EnquiryFields({ id, before }: { id: string; before?: ReactNode }) {
+  return (
+    <>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field label="Name" id={`${id}-name`}>
+          <input id={`${id}-name`} name="name" required autoComplete="name" placeholder="Your full name" className={clsx(input, "h-14")} />
+        </Field>
+        <Field label="Location" id={`${id}-location`}>
+          <input id={`${id}-location`} name="location" required autoComplete="address-level2" placeholder="Town, city or pincode" className={clsx(input, "h-14")} />
+        </Field>
+        <Field label="Email" id={`${id}-email`}>
+          <input id={`${id}-email`} name="email" type="email" required autoComplete="email" placeholder="name@company.com" className={clsx(input, "h-14")} />
+        </Field>
+        <Field label="Phone" id={`${id}-phone`}>
+          <input id={`${id}-phone`} name="phone" type="tel" required autoComplete="tel" placeholder="+91" className={clsx(input, "h-14")} />
+        </Field>
+      </div>
+      {before}
+      <Field label="Message" id={`${id}-message`}>
+        <textarea
+          id={`${id}-message`}
+          name="message"
+          required
+          rows={4}
+          placeholder="Tell us about the site, daily water use and what you're trying to solve."
+          className={clsx(input, "min-h-[120px] resize-y py-4")}
+        />
+      </Field>
+      <Consent id={`${id}-consent`} />
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <SubmitButton>Send enquiry</SubmitButton>
+        <p className="font-sans text-sm leading-5 text-black/55">We reply within one business day.</p>
+      </div>
+    </>
   );
 }

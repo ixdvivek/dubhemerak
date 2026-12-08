@@ -8,7 +8,8 @@ type CtaBannerProps = {
   eyebrow?: string;
   title?: string;
   description?: string;
-  primary?: { label: string; href: string };
+  /** `enquire` opens the enquiry pop-up (value preselects "Enquire about"); `href` is the no-JS fallback. */
+  primary?: { label: string; href: string; enquire?: string };
 };
 
 /** Compact dark CTA card that closes every inner page (the homepage keeps its larger contact section). */
@@ -16,7 +17,7 @@ export function CtaBanner({
   eyebrow = "Get in touch",
   title = "Tell us what you're solving for.",
   description = "Private commercial enquiries — hospitals, hotels, small businesses — get a response within one business day from our expert consultants.",
-  primary = { label: "Get in touch", href: "/contact" },
+  primary = { label: "Get in touch", href: "/contact", enquire: "" },
 }: CtaBannerProps) {
   // Art direction: a wide crop for the desktop card, the full frame for taller mobile cards.
   const common = { alt: "", sizes: "(min-width: 1600px) 1360px, 100vw", quality: 75 };
@@ -67,7 +68,9 @@ export function CtaBanner({
                 <Button variant="outline-light" href={contact.whatsappHref} target="_blank" rel="noopener noreferrer">
                   WhatsApp
                 </Button>
-                <Button href={primary.href}>{primary.label}</Button>
+                <Button href={primary.href} data-enquire={primary.enquire}>
+                  {primary.label}
+                </Button>
               </div>
               <p className="font-sans text-sm leading-5 text-white/85">
                 Call{" "}

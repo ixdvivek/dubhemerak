@@ -38,7 +38,7 @@ export default function CaseStudiesPage() {
             <p className="font-display text-2xl leading-8 font-light">
               More installs are being documented — institutions and industrial sites next.
             </p>
-            <Button variant="outline" href="/contact" className="shrink-0">
+            <Button variant="outline" href="/contact" data-enquire="" className="shrink-0">
               Share your project
             </Button>
           </div>

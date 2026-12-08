@@ -30,10 +30,23 @@ const brochures = {
   wastewater: "/brochures/dubhe-merak-wastewater-brochure.pdf",
 } as const;
 
+/**
+ * Three case-study cards for the product: studies that name this product first, then
+ * other studies from the same family. Until the family has three published studies the
+ * list repeats, as in the 08 Dec design — swap in new studies in `lib/content.ts`.
+ */
+function relatedCases(p: Product, siblings: readonly Product[]) {
+  const names = siblings.map((s) => s.name);
+  const own = caseStudies.filter((cs) => (cs.products as readonly string[]).includes(p.name));
+  const family = caseStudies.filter((cs) => !own.includes(cs) && cs.products.some((n) => names.includes(n)));
+  const pool = [...own, ...family].map(toCard);
+  return Array.from({ length: Math.min(3, pool.length ? 3 : 0) }, (_, i) => pool[i % pool.length]);
+}
+
 /** Shared template for every product page — wastewater plants and domestic water systems. */
 export function ProductDetail({ p }: { p: Product }) {
-  const related = caseStudies.filter((cs) => (cs.products as readonly string[]).includes(p.name)).map(toCard);
   const siblings = products.filter((s) => s.family === p.family);
+  const related = relatedCases(p, siblings);
   // Family brochure for now; swap for per-model PDFs when the client supplies them.
   const brochureHref = brochures[p.family];
 
@@ -89,7 +102,7 @@ export function ProductDetail({ p }: { p: Product }) {
             </dl>
           )}
           <div data-reveal className="flex flex-wrap gap-3 pt-2">
-            <Button variant="dark" href="/contact">
+            <Button variant="dark" href="/contact" data-enquire={p.name}>
               {p.family === "drinking" ? "Enquire now" : "Request a quote"}
             </Button>
             <Button variant="outline" href={brochureHref} download target="_blank">
@@ -262,57 +275,10 @@ export function ProductDetail({ p }: { p: Product }) {
         </section>
       )}
 
-      {/* Line-up */}
-      {p.lineup && (
-        <section aria-labelledby="lineup-title" className="bg-white">
-          <Reveal className={`container-x flex flex-col gap-12 ${sectionY}`}>
-            <SectionHeading
-              id="lineup-title"
-              eyebrow="Line-up"
-              title={p.lineup.title}
-              description={p.lineup.description}
-              width={760}
-              action={
-                <Button variant="outline" href="/contact">
-                  Help me choose
-                </Button>
-              }
-            />
-            <div data-reveal>
-              <div
-                aria-hidden
-                className="hidden grid-cols-[31%_22%_1fr_auto] border-b border-black/10 py-3 font-sans text-sm leading-5 font-semibold tracking-[1.5px] text-black/55 uppercase md:grid"
-              >
-                <span>Model</span>
-                <span>Line</span>
-                <span>Treatment capacity</span>
-              </div>
-              <ul>
-                {p.lineup.models.map(([model, line, cap]) => (
-                  <li
-                    key={model}
-                    className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-b border-black/10 py-5 transition-colors duration-300 md:-mx-4 md:grid-cols-[31%_22%_1fr_auto] md:px-4 md:py-6 md:hover:bg-[#f4f5f7]"
-                  >
-                    <h3 className="font-display text-2xl leading-8 font-normal">Model {model}</h3>
-                    <p className="col-start-1 font-sans text-base leading-6 font-light md:col-start-auto md:text-lg">{line}</p>
-                    <p className="col-start-1 font-sans text-base leading-6 font-light md:col-start-auto md:text-lg">{cap}</p>
-                    <div className="col-start-2 row-span-3 row-start-1 md:col-start-auto md:row-span-1 md:row-start-auto">
-                      <Button variant="outline" href="/contact" aria-label={`Enquire about ${p.name} model ${model}`}>
-                        Enquire
-                      </Button>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </section>
-      )}
-
       {/* Gallery — only photos that exist; the section hides until there are some. */}
       {p.gallery.length > 0 && (
         <section aria-labelledby="gallery-title" className="bg-white">
-          <Reveal className={`container-x flex flex-col gap-10 ${p.lineup ? "pb-16 md:pb-24 lg:pb-[120px]" : sectionY}`}>
+          <Reveal className={`container-x flex flex-col gap-10 ${sectionY}`}>
             <SectionHeading id="gallery-title" eyebrow="Gallery" title={["See it", "up close."]} width={760} />
             <Gallery items={p.gallery} />
           </Reveal>
@@ -324,27 +290,6 @@ export function ProductDetail({ p }: { p: Product }) {
         <Reveal className={`container-x flex flex-col gap-12 ${sectionY}`}>
           <SectionHeading id="action-title" eyebrow="In action" title={["Watch it", "work."]} tone="dark" width={760} />
           <VideoCards items={p.videos} />
-        </Reveal>
-      </section>
-
-      {/* Maintenance */}
-      <section aria-labelledby="support-title" className="bg-white">
-        <Reveal className={`container-x grid items-center gap-10 lg:grid-cols-[584fr_680fr] lg:gap-24 ${sectionY}`}>
-          <SectionHeading
-            id="support-title"
-            eyebrow="Maintenance & support"
-            title={["Keeping it", "running."]}
-            description={p.maintenance.body}
-            width={584}
-          />
-          <ul className="grid gap-6 sm:grid-cols-2">
-            {p.maintenance.cards.map(([t, b]) => (
-              <li key={t} data-reveal className="flex flex-col gap-3 bg-[#f4f5f7] p-8 transition-colors duration-500 hover:bg-mist">
-                <h3 className="font-display text-2xl leading-8">{t}</h3>
-                <p className="font-sans text-base leading-6 font-light text-black/75">{b}</p>
-              </li>
-            ))}
-          </ul>
         </Reveal>
       </section>
 
@@ -415,27 +360,13 @@ export function ProductDetail({ p }: { p: Product }) {
               </Button>
             }
           />
-          {related.length ? (
-            <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {related.map((cs) => (
-                <li key={cs.title} data-reveal>
-                  <CaseStudyCard cs={cs} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div data-reveal className="flex flex-col items-start gap-4 bg-[#f4f5f7] p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
-              <div className="flex max-w-[640px] flex-col gap-2">
-                <p className="font-display text-[28px] leading-9 font-light">{p.name} installs are being documented.</p>
-                <p className="font-sans text-base leading-6 font-light">
-                  Each case study follows the same structure — problem, proposed solution, installation and measured outcome.
-                </p>
-              </div>
-              <Button variant="outline" href="/contact" className="shrink-0">
-                Ask about a reference site
-              </Button>
-            </div>
-          )}
+          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {related.map((cs, i) => (
+              <li key={`${cs.title}-${i}`} data-reveal>
+                <CaseStudyCard cs={cs} />
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </section>
 
@@ -446,7 +377,7 @@ export function ProductDetail({ p }: { p: Product }) {
             ? "Tell us the property size, daily use and water source — we'll confirm the right model and share a quote within one business day."
             : "Share your effluent volume and site constraints — our engineers will size the plant and reply within one business day."
         }
-        primary={{ label: "Get a quote", href: "/contact" }}
+        primary={{ label: "Get a quote", href: "/contact", enquire: p.name }}
       />
     </>
   );

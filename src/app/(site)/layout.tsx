@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/layout/CookieConsent";
+import { EnquiryModal } from "@/components/forms/EnquiryModal";
 
 /** Shared chrome for every page: skip link, navbar and footer. */
 export default function SiteLayout({ children }: LayoutProps<"/">) {
@@ -16,6 +17,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <main id="main">{children}</main>
       <Footer />
       <CookieConsent />
+      <EnquiryModal />
     </>
   );
 }

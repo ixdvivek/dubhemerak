@@ -75,6 +75,32 @@ html.lenis body {
   }
 }
 
+/* Enquiry pop-up (native <dialog>). */
+.enquiry-dialog::backdrop {
+  background: rgb(4 34 63 / 0.55);
+  backdrop-filter: blur(4px);
+}
+.enquiry-dialog[open] {
+  animation: dialog-in 0.5s var(--ease-out-expo);
+}
+.enquiry-dialog[open]::backdrop {
+  animation: backdrop-in 0.4s ease-out;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+html.modal-open {
+  overflow: hidden;
+}
+
 /* Form → success card flip. Both faces share one grid cell so the card keeps the taller face's height. */
 .flip-card {
   display: grid;
@@ -108,5 +134,9 @@ html.lenis body {
     from {
       opacity: 1;
     }
+  }
+  .enquiry-dialog[open],
+  .enquiry-dialog[open]::backdrop {
+    animation: none;
   }
 }
