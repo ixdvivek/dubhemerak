@@ -122,7 +122,7 @@ export default function ProductsPage() {
         eyebrow="Need help choosing?"
         title="Not sure which system fits your site?"
         description="Tell us the property type, daily usage and water source — we'll size the right system and share a quote within one business day."
-        primary={{ label: "Get a recommendation", href: "/contact" }}
+        primary={{ label: "Get a recommendation", href: "/contact", enquire: "Help me choose a system" }}
       />
     </>
   );

@@ -20,12 +20,17 @@ export function SmoothScroll() {
     lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
+    // Pause page scrolling while the enquiry pop-up is open.
+    const onModal = (e: Event) => ((e as CustomEvent<{ open: boolean }>).detail.open ? lenis.stop() : lenis.start());
+    window.addEventListener("dm:modal", onModal);
+
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
       gsap.ticker.remove(tick);
+      window.removeEventListener("dm:modal", onModal);
       lenis.destroy();
       lenisRef.current = null;
     };

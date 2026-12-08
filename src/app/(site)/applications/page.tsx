@@ -110,7 +110,7 @@ export default function ApplicationsPage() {
             </div>
           </div>
           <div data-reveal className="pt-1">
-            <Button variant="outline" href={a.cta.href}>
+            <Button variant="outline" href={a.cta.href} data-enquire={a.cta.href === "/contact" ? "" : undefined}>
               {a.cta.label}
             </Button>
           </div>

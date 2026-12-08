@@ -169,7 +169,9 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <div data-nav-item className="hidden sm:block">
-            <Button href="/contact">Enquire now</Button>
+            <Button href="/contact" data-enquire="">
+              Enquire now
+            </Button>
           </div>
           <button
             type="button"
@@ -235,7 +237,7 @@ export function Navbar() {
           ))}
         </ul>
         <div data-menu-item className="mt-8 sm:hidden">
-          <Button href="/contact" onClick={() => setOpen(false)}>
+          <Button href="/contact" data-enquire="" onClick={() => setOpen(false)}>
             Enquire now
           </Button>
         </div>

@@ -30,8 +30,20 @@ export const contact = {
   whatsappHref: "https://wa.me/919847922777",
 } as const;
 
-/** Booking link for service visits — placeholder until the client sets up their Cal.com account. */
-export const calLink = "https://cal.com/dubhemerak/service-visit";
+/** "Service support" booking page — placeholder until the client sets up their Calendly account. */
+export const serviceBookingLink = "https://calendly.com/dubhemerak/service-visit";
+
+/** "Enquire about" options in the enquiry pop-up. Product pages preselect their own name. */
+export const enquirySubjects = [
+  "Bayaweaver",
+  "Tusker Gold",
+  "Narwhal Steller",
+  "Medium",
+  "Standard",
+  "Commercial",
+  "Help me choose a system",
+  "Something else",
+] as const;
 
 export const socials = [
   { label: "Facebook", href: "https://www.facebook.com/dubhemerak", icon: "facebook" },
@@ -382,7 +394,7 @@ export const footer = {
       title: "Support",
       links: [
         { label: "FAQ", href: "/faq" },
-        { label: "Service request", href: "/contact#service" },
+        { label: "Service request", href: serviceBookingLink },
         { label: "Contact", href: "/contact" },
       ],
     },

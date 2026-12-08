@@ -42,9 +42,15 @@ export function Footer() {
                 <ul className="flex flex-col gap-4">
                   {g.links.map((l) => (
                     <li key={l.label}>
-                      <Link href={l.href} className="font-sans text-muted transition-colors hover:text-white">
-                        {l.label}
-                      </Link>
+                      {l.href.startsWith("http") ? (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer" className="font-sans text-muted transition-colors hover:text-white">
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href} className="font-sans text-muted transition-colors hover:text-white">
+                          {l.label}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

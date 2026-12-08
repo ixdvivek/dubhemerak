@@ -24,7 +24,7 @@ function shareLinks(url: string, title: string) {
 /** Detail template shared by news/events and blog posts. */
 export function Article({ post, section, base, related }: { post: Post; section: { label: string; href: string }; base: string; related: Post[] }) {
   const url = `${site}${base}/${post.slug}`;
-  const meta = post.event ? `${post.category}  ·  ${post.event.when}  ·  ${post.event.venue}` : `${post.category}  ·  ${formatDate(post.date)}${post.readTime ? `  ·  ${post.readTime}` : ""}`;
+  const meta = post.event ? `${post.category}  ·  ${post.event.when}  ·  ${post.event.city}` : `${post.category}  ·  ${formatDate(post.date)}${post.readTime ? `  ·  ${post.readTime}` : ""}`;
   const toc = post.body.filter((b) => b.heading);
 
   return (
@@ -98,9 +98,15 @@ export function Article({ post, section, base, related }: { post: Post; section:
                     <span className="font-display text-lg leading-[26px]">{v}</span>
                   </div>
                 ))}
-                <Button variant="dark" href="/contact" className="mt-2 w-fit">
-                  Book a consultation
-                </Button>
+                {post.event.tickets ? (
+                  <Button variant="dark" href={post.event.tickets} target="_blank" rel="noopener noreferrer" className="mt-2 w-fit">
+                    Book tickets
+                  </Button>
+                ) : (
+                  <Button variant="dark" href="/contact" data-enquire="Something else" className="mt-2 w-fit">
+                    Book tickets
+                  </Button>
+                )}
               </div>
             ) : (
               toc.length > 0 && (
@@ -117,7 +123,7 @@ export function Article({ post, section, base, related }: { post: Post; section:
                       ) : null,
                     )}
                   </ol>
-                  <Button variant="dark" href="/contact" className="mt-3 w-fit">
+                  <Button variant="dark" href="/contact" data-enquire="" className="mt-3 w-fit">
                     Talk to an expert
                   </Button>
                 </nav>
