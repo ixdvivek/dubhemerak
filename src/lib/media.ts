@@ -12,8 +12,8 @@ export type Post = {
   category: string;
   image: { src: string; alt: string; position?: string };
   readTime?: string;
-  /** `tickets`: registration link; until it is set, "Book tickets" opens the enquiry pop-up. */
-  event?: { when: string; city: string; venue: string; stand: string; timings: string; tickets?: string };
+  /** `tickets`: external ticket / registration link ("#" until the client supplies it). */
+  event?: { when: string; city: string; venue: string; stand: string; timings: string; tickets: string };
   lead: string;
   body: { heading?: string; paragraphs: string[] }[];
   figure: { src: string; caption: string };
@@ -41,7 +41,7 @@ export const news: Post[] = [
     date: "2026-12-12",
     category: "Event",
     image: { src: "/images/products/narwhal-steller-sky.webp", alt: "Narwhal Steller treatment plant on open water beside a narwhal", position: "50% 55%" },
-    event: { when: "12–14 December 2026", city: "Kochi, Keralam", venue: "Adlux International Convention Centre, Kochi", stand: "Hall B · Stand 24", timings: "10:00 am – 6:00 pm" },
+    event: { when: "12–14 December 2026", city: "Kochi, Keralam", venue: "Adlux International Convention Centre, Kochi", stand: "Hall B · Stand 24", timings: "10:00 am – 6:00 pm", tickets: "#" },
     lead: "We're bringing the full Dubhe Merak line-up to the Kerala Water Expo — the first time Narwhal Steller will be shown in public.",
     body: [
       {
@@ -98,7 +98,7 @@ export const news: Post[] = [
     date: "2026-09-05",
     category: "Event",
     image: { src: "/images/industry-hospitals.webp", alt: "Surgeon washing hands at a hospital scrub sink", position: "35% 70%" },
-    event: { when: "5 September 2026", city: "Ernakulam", venue: "Ernakulam (venue to be confirmed)", stand: "Seminar hall", timings: "9:30 am – 1:00 pm" },
+    event: { when: "5 September 2026", city: "Ernakulam", venue: "Ernakulam (venue to be confirmed)", stand: "Seminar hall", timings: "9:30 am – 1:00 pm", tickets: "#" },
     lead: "A practical session for hospital facility teams on planning water and wastewater systems.",
     body: genericBody("hospital workshop"),
     figure: { src: "/images/case-1.webp", caption: "Treated-water sampling (placeholder photo)." },
@@ -132,7 +132,7 @@ export const news: Post[] = [
     date: "2026-06-10",
     category: "Event",
     image: { src: "/images/industry-malls.webp", alt: "Water feature in a commercial courtyard", position: "90% 60%" },
-    event: { when: "Dates to be confirmed", city: "Dubai", venue: "Dubai World Trade Centre", stand: "To be announced", timings: "10:00 am – 6:00 pm" },
+    event: { when: "Dates to be confirmed", city: "Dubai", venue: "Dubai World Trade Centre", stand: "To be announced", timings: "10:00 am – 6:00 pm", tickets: "#" },
     lead: "Dubhe Merak will show its wastewater line-up to UAE buyers for the first time.",
     body: genericBody("Dubai expo"),
     figure: { src: "/images/industry-factories.webp", caption: "Industrial site (placeholder photo)." },

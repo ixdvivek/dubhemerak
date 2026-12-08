@@ -61,11 +61,8 @@ const richusDivision = "Dubhe Richus · Domestic water";
 /** Overview eyebrow on the wastewater pages. */
 const merakOverviewEyebrow = "Dubhe Merak · Water treatment solutions";
 
-/**
- * Key merits shown on all three wastewater pages (from the Dubhe Merak STP brochure).
- * Bayaweaver and Narwhal Steller reuse this list per the 08 Dec design — confirm per-model merits with the client.
- */
-const merakMerits = [
+/** Tusker Gold key merits (from the Dubhe Merak STP brochure). */
+const tuskerMerits = [
   "Anaerobic, aerobic and physical treatment",
   "MBBR, MBR, FBBR and CPR technologies",
   "Cost-effective, efficient technology",
@@ -161,7 +158,19 @@ export const products: readonly ProductDetail[] = [
       ["Models", "0724 · 1524 · 2524 · 3524 · 5024"],
       ["Also", "Movable · compact footprint"],
     ],
-    merits: { title: ["Why teams choose", "Bayaweaver."], items: merakMerits },
+    merits: {
+      title: ["Why teams choose", "Bayaweaver."],
+      items: [
+        "Fully automatic AI system with waterproof controls",
+        "No added treatment chemicals",
+        "Designed for treated-water reuse on site",
+        "Plug-and-play electrical and pipe connectors",
+        "Customised to effluent quality and quantity",
+        "Five model sizes, from 0724 to 5024",
+        "Movable, compact footprint",
+        "Anti-rust, powder-coated metal body",
+      ],
+    },
     gallery: [
       { caption: "Front view", src: "/images/products/bayaweaver-studio.webp" },
       { caption: "Against a sunlit wall", src: "/images/products/bayaweaver-warm.webp" },
@@ -239,7 +248,7 @@ export const products: readonly ProductDetail[] = [
       ["Operation", "Fully automatic or semi-automatic"],
       ["Mounting", "Skid- or container-mounted, relocatable by crane"],
     ],
-    merits: { title: ["Why teams choose", "Tusker Gold."], items: merakMerits },
+    merits: { title: ["Why teams choose", "Tusker Gold."], items: tuskerMerits },
     gallery: [
       { caption: "Tusker Gold 1724", src: "/images/tusker-gold-2026.webp" },
       { caption: "Front three-quarter view", src: "/images/products/tusker-gold-studio.webp" },
@@ -309,7 +318,19 @@ export const products: readonly ProductDetail[] = [
       ["Operation", "Automatic or semi-automatic"],
       ["Capacity", "Customised to the site"],
     ],
-    merits: { title: ["Why teams choose", "Narwhal Steller."], items: merakMerits },
+    merits: {
+      title: ["Why teams choose", "Narwhal Steller."],
+      items: [
+        "Aerobic bacterial treatment with MBR technology",
+        "Ozonised membrane bioreactor system (EA-21G-03R)",
+        "Quick, reliable treatment outcomes",
+        "Powerful, cost-effective results",
+        "Moving rails or wheels for flexible placement",
+        "Automatic or semi-automatic operation",
+        "Low-odour, enclosed process",
+        "Capacity customised to the site",
+      ],
+    },
     gallery: [
       { caption: "Narwhal Steller 2524", src: "/images/products/narwhal-steller-cave.webp" },
       { caption: "Studio view", src: "/images/products/narwhal-steller-studio.webp" },

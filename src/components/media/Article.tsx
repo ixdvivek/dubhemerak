@@ -98,15 +98,14 @@ export function Article({ post, section, base, related }: { post: Post; section:
                     <span className="font-display text-lg leading-[26px]">{v}</span>
                   </div>
                 ))}
-                {post.event.tickets ? (
-                  <Button variant="dark" href={post.event.tickets} target="_blank" rel="noopener noreferrer" className="mt-2 w-fit">
-                    Book tickets
-                  </Button>
-                ) : (
-                  <Button variant="dark" href="/contact" data-enquire="Something else" className="mt-2 w-fit">
-                    Book tickets
-                  </Button>
-                )}
+                <Button
+                  variant="dark"
+                  href={post.event.tickets}
+                  {...(post.event.tickets.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+                  className="mt-2 w-fit"
+                >
+                  Book tickets
+                </Button>
               </div>
             ) : (
               toc.length > 0 && (
