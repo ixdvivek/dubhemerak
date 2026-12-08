@@ -20,6 +20,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        compact
         image={{ src: "/images/pages/technology-banner.webp", alt: "", position: "60% 50%" }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
         title="Tell us what you're solving for."

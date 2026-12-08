@@ -20,6 +20,7 @@ export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
+        compact
         image={{ src: "/images/pages/case-studies-banner.webp", alt: "", position: "60% 50%" }}
         crumbs={[{ label: "Home", href: "/" }, { label: "Case studies" }]}
         title="Real installs, structured the same way every time."
