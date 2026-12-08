@@ -335,7 +335,7 @@ export function ProductDetail({ p }: { p: Product }) {
                       </p>
                       <h3 className="font-display text-2xl leading-8">{s.name}</h3>
                       <p className="font-sans text-sm leading-6 font-light text-black/70">
-                        {s.specs.slice(0, 2).map(([, v]) => v).join(" · ")}
+                        {s.specs.filter(([k]) => !k.startsWith("Model")).slice(0, 2).map(([, v]) => v).join(" · ")}
                       </p>
                     </div>
                   </Link>
