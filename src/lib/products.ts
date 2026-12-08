@@ -38,7 +38,7 @@ export type ProductDetail = {
     chips?: { label: string; items: readonly string[] };
     video: { src: string; label: string };
   };
-  /** Brochure "Features to know more" page: annotated diagram + legend. */
+  /** Brochure "Features at a glance" page: annotated diagram + legend. */
   diagram?: {
     title: [string, string];
     description: string;
@@ -131,7 +131,7 @@ export const products: readonly ProductDetail[] = [
       video: { src: "/images/bayaweaver.webp", label: "Bayaweaver in operation" },
     },
     diagram: {
-      title: ["Features", "to know more."],
+      title: ["Features", "at a glance."],
       description: "A fully automatic AI system with waterproof controls, built as a plug-and-play model on patent-pending technology.",
       image: {
         src: "/images/products/bayaweaver-diagram.webp",
@@ -226,7 +226,7 @@ export const products: readonly ProductDetail[] = [
       video: { src: "/images/products/tusker-gold-studio.webp", label: "Tusker Gold in operation" },
     },
     diagram: {
-      title: ["Features", "to know more."],
+      title: ["Features", "at a glance."],
       description: "A plug-and-play model with its own air compressor room, service duct and air vent built into the unit.",
       image: {
         src: "/images/products/tusker-gold-diagram.webp",
