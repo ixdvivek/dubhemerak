@@ -8,7 +8,6 @@ export type ProductCardData = {
   spec: string;
   href: string;
   image: { src: string; alt: string };
-  meta?: { label: string; value: string };
 };
 
 export const domesticCards: ProductCardData[] = [
@@ -23,21 +22,18 @@ export const wastewaterCards: ProductCardData[] = [
     spec: "No added chemicals · low maintenance · fully automatic AI",
     href: "/products/bayaweaver",
     image: { src: "/images/products/thumb-bayaweaver.webp", alt: "Bayaweaver 0724 unit with its electric connector against a sunlit wall" },
-    meta: { label: "Models", value: "0724 – 5024" },
   },
   {
     name: "Tusker Gold",
     spec: "Heavy-duty sewage treatment · fully automatic AI system",
     href: "/products/tusker-gold",
     image: { src: "/images/products/thumb-tusker-gold.webp", alt: "Tusker Gold membrane bioreactor unit standing in still water" },
-    meta: { label: "Model", value: "1724" },
   },
   {
     name: "Narwhal Steller",
     spec: "Effluent treatment plant · MBR technology",
     href: "/products/narwhal-steller",
     image: { src: "/images/products/thumb-narwhal-steller.webp", alt: "Narwhal Steller treatment plant on still water under a blue sky" },
-    meta: { label: "Model", value: "2524" },
   },
 ];
 
@@ -59,24 +55,11 @@ export function ProductCards({ cards, dark }: { cards: ProductCardData[]; dark?:
           <div className="flex flex-1 flex-col gap-3 p-8">
             <h3 className={clsx("font-display text-[32px] leading-10 font-normal", dark && "text-white")}>{card.name}</h3>
             <p className={clsx("font-sans text-base leading-6 font-light", dark ? "text-white/75" : "text-black/75")}>{card.spec}</p>
-            {card.meta ? (
-              <div className="relative mt-auto flex items-center justify-between gap-4 pt-4">
-                <span aria-hidden data-line className={clsx("absolute inset-x-0 top-0 h-px", dark ? "bg-white/12" : "bg-black/10")} />
-                <div>
-                  <p className={clsx("font-sans text-xs leading-4 tracking-[1px] uppercase", dark ? "text-white/60" : "text-black/55")}>{card.meta.label}</p>
-                  <p className={clsx("font-display text-[22px] leading-7", dark && "text-white")}>{card.meta.value}</p>
-                </div>
-                <Button variant={dark ? "outline-light" : "outline"} href={card.href}>
-                  Explore
-                </Button>
-              </div>
-            ) : (
-              <div className="mt-auto pt-1">
-                <Button variant={dark ? "outline-light" : "outline"} href={card.href}>
-                  Explore
-                </Button>
-              </div>
-            )}
+            <div className="mt-auto pt-1">
+              <Button variant={dark ? "outline-light" : "outline"} href={card.href}>
+                Explore
+              </Button>
+            </div>
           </div>
         </li>
       ))}
